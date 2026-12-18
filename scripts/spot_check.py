@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.extract import SUPPORTED_FINDINGS
+from src.extract import EXTRACTOR_VERSION, SUPPORTED_FINDINGS
 from src.store import DEFAULT_DB_PATH, get_connection, get_study_finding_counts
 
 SEED = 42
@@ -79,7 +79,7 @@ def main() -> None:
             contradict_present[row["finding"]] = int(row["present_with_absent_count"] or 0)
 
     print("=" * 88)
-    print("STUDY-LEVEL AGGREGATED COUNTS PER FINDING (rules_v1.1)")
+    print(f"STUDY-LEVEL AGGREGATED COUNTS PER FINDING ({EXTRACTOR_VERSION})")
     print("=" * 88)
     print(
         f"{'Finding':28s} | {'Present':8s} | {'Absent':8s} | {'Uncertain':9s} | "

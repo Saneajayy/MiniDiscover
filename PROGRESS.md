@@ -41,22 +41,26 @@
 - Verified all 5 unit + full-dataset offset tests pass (`clean_text[start:end] == sentence["text"]` for all 22,383 sentences).
 
 ## Phase 2 Summary
-- Implemented NegEx-style extractor (`src/extract.py`, bumped to `EXTRACTOR_VERSION="rules_v1.1"`), SQLite storage (`src/store.py` with `studies`, `ai_findings`, `study_findings`, and separate `approved_labels`), CLIs (`scripts/run_extraction.py`, `scripts/spot_check.py`), and 38 unit tests (`tests/test_extract.py`; 43 total tests passing).
-- **`rules_v1.1` update:** Added immediate `'clear '` before a finding term as a pre-negation cue (fixes dictation typos like `"Lungs are expanded and clear airspace disease."` without falsely negating later findings after commas).
-- **Study-level aggregation rule (`aggregate_study_finding_status`):**
-  - `not_mentioned`: 0 mentions.
-  - `present`: any non-past `present` mention (tracked with `has_contradictory_absent=1` when an `absent` mention also exists in the same study).
-  - `absent`: all mentions are `absent`.
-  - `uncertain`: no non-past `present` mention, and all mentions are `uncertain` (including past-only mentions — no contradiction with `absent`).
-  - `conflict`: mixed `absent` and `uncertain` mentions (with no non-past `present` mention).
-- **Study-level counts (`rules_v1.1`) per finding:**
-  - `pleural_effusion`: 134 present | 2,721 absent | 40 uncertain | **2 conflict** (6 present+absent)
-  - `pneumothorax`: 24 present | 2,597 absent | 2 uncertain | **1 conflict** (0 present+absent)
-  - `cardiomegaly`: 274 present | 1,700 absent | 39 uncertain | **0 conflict** (1 present+absent)
-  - `consolidation_or_pneumonia`: 208 present | 2,931 absent | 68 uncertain | **11 conflict** (27 present+absent)
-  - `pulmonary_nodule_or_mass`: 123 present | 197 absent | 44 uncertain | **1 conflict** (12 present+absent)
-  - `atelectasis`: 281 present | 12 absent | 93 uncertain | **0 conflict** (1 present+absent)
-- **Rule-freeze commitment (anti-leakage):** Once Ajay begins hand-labelling the Phase 7 evaluation set, the extractor rules (`rules_v1.1` or whatever version is frozen at that point) are **strictly frozen**. Any post-labelling rule tweak must be released under a new `EXTRACTOR_VERSION` (e.g., `rules_v1.2`) and reported separately alongside the frozen baseline so evaluation numbers stay completely honest.
+- Implemented NegEx-style extractor (`src/extract.py`, bumped to **`EXTRACTOR_VERSION="rules_v1.2"`** — **ready to freeze** before Phase 7 hand-labelling), SQLite storage (`src/store.py` with `studies`, `ai_findings`, `study_findings`, and separate `approved_labels`), CLIs (`scripts/run_extraction.py`, `scripts/spot_check.py`), and 47 unit tests (`tests/test_extract.py`; 52 total tests passing).
+- **`rules_v1.1` → `rules_v1.2` upgrades:**
+  1. Immediate `'clear '` before finding term → `absent`; clause-wide `'cleared'`, `'resolved'`, `'no longer'` → `absent`.
+  2. `'unchanged'`, `'stable'`, `'persistent'`, `'again noted'`, `'no (significant) change in'` → `present`; `'prior'`, `'previously'`, `'history of'` stay past-uncertain (`is_past_mention=True`).
+  3. Uncertainty cues only affect findings *after* the cue (plus `'versus'`/`'vs.'` before or after); post-finding etiology phrases (`suggest`, `suggestive of`, `concerning for`, `compatible with`) do not make the finding uncertain.
+  4. `'difficult to (completely/entirely) exclude'` → `uncertain`.
+  5. `'does not appear (to be)'` and `'unlikely'` → `absent`.
+  6. `'evaluation for X is limited'` / `'evaluation for X is desired'` → not determinable (skipped).
+  7. False-positive guards for `thyroid`/`pericardial`/`pleural`/`chest-wall`/`soft-tissue`/`breast`/`mediastinal` mass.
+- **Documented known limitations (`rules_v1.2`):**
+  - `'X or Y'` differential hedges (e.g., `"airspace consolidation or effusion"`) remain ambiguous without full syntactic parsing.
+  - `'XXXX'`-hidden de-identification tokens can mask negation or uncertainty cues (e.g., `"most XXXX representing"`).
+- **Study-level counts (`rules_v1.2`) per finding:**
+  - `pleural_effusion`: 142 present | 2,721 absent | 32 uncertain | **2 conflict** (6 present+absent)
+  - `pneumothorax`: 22 present | 2,598 absent | 2 uncertain | **1 conflict** (0 present+absent)
+  - `cardiomegaly`: 288 present | 1,700 absent | 25 uncertain | **0 conflict** (1 present+absent)
+  - `consolidation_or_pneumonia`: 228 present | 2,931 absent | 52 uncertain | **7 conflict** (31 present+absent)
+  - `pulmonary_nodule_or_mass`: 144 present | 196 absent | 19 uncertain | **1 conflict** (12 present+absent)
+  - `atelectasis`: 294 present | 13 absent | 79 uncertain | **0 conflict** (1 present+absent)
+- **Rule-freeze commitment (anti-leakage):** `rules_v1.2` is ready to freeze before Phase 7 hand-labelling begins. Any post-labelling change must be versioned separately (e.g., `rules_v1.3`) and reported side-by-side with the frozen version.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

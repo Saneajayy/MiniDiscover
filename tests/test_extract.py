@@ -230,7 +230,7 @@ def test_31_character_span_offsets_and_version_recorded() -> None:
     assert len(mentions) == 1
     m = mentions[0]
     assert m["uid"] == 99
-    assert m["extractor_version"] == EXTRACTOR_VERSION == "rules_v1.1"
+    assert m["extractor_version"] == EXTRACTOR_VERSION == "rules_v1.2"
     assert full_text[m["span_start"] : m["span_end"]] == m["matched_term"]
 
 
@@ -311,4 +311,122 @@ def test_38_aggregate_study_findings_tracks_contradictory_absent_and_laterality(
     assert agg["pleural_effusion"]["status"] == "present"
     assert agg["pleural_effusion"]["laterality"] == "left"
     assert agg["pleural_effusion"]["has_contradictory_absent"] is True
+
+
+# --- 39–47: rules_v1.2 fixes tested on real reviewed Open-I sentences ---
+
+def test_39_cleared_resolved_no_longer_in_same_sentence_uid1909() -> None:
+    # uid=1909: long list before 'have cleared'
+    res = _extract_map(
+        "Consolidation, atelectasis, and costophrenic XXXX blunting in the left lower lobe have cleared in the interval."
+    )
+    assert res["consolidation_or_pneumonia"][0] == "absent"
+    assert res["atelectasis"][0] == "absent"
+    # 'no longer' in same sentence
+    res2 = _extract_map("Right pleural effusion is no longer seen.")
+    assert res2["pleural_effusion"][0] == "absent"
+
+
+def test_40_unchanged_again_noted_stable_present_vs_prior_past_uncertain() -> None:
+    # uid=2477: unchanged -> present
+    res_unchanged = _extract_map(
+        "Relatively unchanged appearance of prominent interstitial markings with patchy bibasilar atelectasis."
+    )
+    assert res_unchanged["atelectasis"] == ("present", "bilateral")
+
+    # uid=1715: again noted -> present (and post 'suggesting' is etiology, not uncertainty)
+    res_again = _extract_map(
+        "Dense nodule again noted in the right lower lobe suggesting a previous granulomatous process."
+    )
+    assert res_again["pulmonary_nodule_or_mass"] == ("present", "right")
+
+    # uid=2071: prior -> past-uncertain
+    mentions_prior = extract_findings_from_sentence(
+        "XXXX nodules were identified on the prior chest CT.", uid=2071
+    )
+    assert len(mentions_prior) == 1
+    assert mentions_prior[0]["status"] == "uncertain"
+    assert mentions_prior[0]["is_past_mention"] is True
+
+
+def test_41_post_finding_etiology_cues_do_not_make_finding_uncertain() -> None:
+    # uid=2615: 'suggest' describes cause after nodule
+    res1 = _extract_map(
+        "Dense right lower lobe nodule and right hilar calcifications suggest a previous granulomatous process."
+    )
+    assert res1["pulmonary_nodule_or_mass"] == ("present", "right")
+
+    # uid=498: 'concerning for' describes cancer etiology after mass
+    res2 = _extract_map(
+        "Large medial right upper lobe mass highly concerning for primary lung cancer."
+    )
+    assert res2["pulmonary_nodule_or_mass"] == ("present", "right")
+
+    # uid=1631: 'suggestive of' after nodules
+    res3 = _extract_map(
+        "These small nodules are relatively dense, suggestive of chronic granulomatous disease."
+    )
+    assert res3["pulmonary_nodule_or_mass"][0] == "present"
+
+    # uid=3666: 'suggestive of' after atelectasis
+    res4 = _extract_map(
+        "XXXX onset right basal atelectasis with airspace disease and effusion suggestive of the chest infection."
+    )
+    assert res4["atelectasis"] == ("present", "right")
+
+
+def test_42_post_versus_still_makes_finding_uncertain_uid1088() -> None:
+    # uid=1088: 'versus' after atelectasis still marks uncertain
+    res = _extract_map("Mild streaky opacity lateral right lung, atelectasis versus scarring.")
+    assert res["atelectasis"][0] == "uncertain"
+
+
+def test_43_difficult_to_completely_exclude_uid2414() -> None:
+    # uid=2414
+    res = _extract_map("It would be difficult to completely exclude a superimposed pneumonia.")
+    assert res["consolidation_or_pneumonia"][0] == "uncertain"
+
+
+def test_44_does_not_appear_to_be_and_unlikely_absent_uid2616() -> None:
+    # uid=2616
+    res1 = _extract_map("Does not appear to be a hydropneumothorax or empyema.")
+    assert res1["pneumothorax"][0] == "absent"
+
+    res2 = _extract_map("Pneumonia is unlikely.")
+    assert res2["consolidation_or_pneumonia"][0] == "absent"
+
+
+def test_45_evaluation_limited_is_not_determinable_uid1570() -> None:
+    # uid=1570
+    res = _extract_map(
+        "Evaluation for pneumothorax is limited due to exclusion of the superior-most pulmonary apices."
+    )
+    assert "pneumothorax" not in res
+
+
+def test_46_non_pulmonary_mass_guards_uid9_uid533() -> None:
+    # uid=9: pericardial mass, pleural mass
+    res1 = _extract_map(
+        "Primary differential considerations include increased size of prominent epicardial fat, pericardial mass, pleural mass or cardiac aneurysm."
+    )
+    assert "pulmonary_nodule_or_mass" not in res1
+
+    # uid=533: thyroid mass
+    res2 = _extract_map(
+        "There is prominence of the superior mediastinum which may be partially due to patient's known thyroid mass."
+    )
+    assert "pulmonary_nodule_or_mass" not in res2
+
+    # chest wall / soft tissue / breast / mediastinal mass
+    res3 = _extract_map("Known breast mass and soft-tissue mass along the chest wall mass.")
+    assert "pulmonary_nodule_or_mass" not in res3
+
+
+def test_47_evaluation_for_nodules_desired_guard_uid1329() -> None:
+    # uid=1329
+    res = _extract_map(
+        "However, if a full evaluation for lung nodules is desired consider XXXX for further evaluation."
+    )
+    assert "pulmonary_nodule_or_mass" not in res
+
 

@@ -20,10 +20,16 @@ Design choices (documented for transparency & interview review):
   consolidation_or_pneumonia=absent; 'Normal heart size' / 'cardiomediastinal
   silhouette is unremarkable' -> cardiomegaly=absent) are handled explicitly and
   flagged with is_template_normal=True.
-- Past/temporal mentions: Phrases like 'previously seen', 'prior', 'history of',
-  and 'unchanged' are flagged with is_past_mention=True. If explicitly negated/
-  resolved ('previously seen effusion has resolved'), status='absent'; otherwise
-  they are marked status='uncertain' because temporal status is ambiguous.
+- Past/temporal mentions: Phrases like 'previously seen', 'prior', and 'history of'
+  are flagged with is_past_mention=True and marked status='uncertain' unless
+  explicitly negated/resolved ('absent'). By contrast, 'unchanged', 'stable',
+  'persistent', 'again noted', and 'no (significant) change in' confirm ongoing
+  presence and stay status='present'.
+- Known limitations (documented honestly):
+  1. 'X or Y' hedges (e.g. 'airspace consolidation or effusion') remain ambiguous
+     without full syntactic parsing.
+  2. 'XXXX'-hidden words (de-identification tokens) can mask negation or
+     uncertainty cues (e.g. 'most XXXX representing').
 """
 
 from __future__ import annotations
@@ -31,7 +37,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-EXTRACTOR_VERSION = "rules_v1.1"
+EXTRACTOR_VERSION = "rules_v1.2"
 
 SUPPORTED_FINDINGS: tuple[str, ...] = (
     "pleural_effusion",
@@ -157,7 +163,7 @@ _CLAUSE_SPLIT_RE = re.compile(
 _PSEUDO_NEGATION_RE = re.compile(
     r"\b(?:"
     r"cannot\s+exclude|can\s+not\s+exclude|cannot\s+be\s+excluded|"
-    r"difficult\s+to\s+exclude|unable\s+to\s+exclude|"
+    r"difficult\s+to\s+(?:completely\s+|entirely\s+)?exclude|unable\s+to\s+exclude|"
     r"cannot\s+rule\s+out|can\s+not\s+rule\s+out|not\s+ruled\s+out|not\s+excluded|"
     r"no\s+(?:significant\s+|interval\s+)?change\s+in|"
     r"without\s+(?:significant\s+|interval\s+)?change\s+in|"
@@ -172,6 +178,8 @@ _PRE_NEGATION_RE = re.compile(
     r"no\s+radiographic\s+evidence\s+of|no\s+evidence\s+of|"
     r"negative\s+for|absence\s+of|free\s+of|clear\s+of|"
     r"without\s+evidence\s+of|without|"
+    r"does\s+not\s+appear(?:\s+to\s+be)?|do\s+not\s+appear(?:\s+to\s+be)?|"
+    r"unlikely|"
     r"ruled\s+out|rule\s+out|rules\s+out|"
     r"resolution\s+of|resolved|disappearance\s+of|"
     r"denies|neither|nor|absent|no"
@@ -181,44 +189,72 @@ _PRE_NEGATION_RE = re.compile(
 
 # Dictation-typo negation cue (rules_v1.1): 'clear' immediately before a finding
 # term (e.g. 'Lungs are expanded and clear airspace disease.' missing 'of').
-# Anchored at the end of pre_text so earlier clauses like 'The lungs are clear,
-# moderate cardiomegaly' do not falsely negate cardiomegaly.
 _IMMEDIATE_CLEAR_NEG_RE = re.compile(r"\bclear\s+$", re.IGNORECASE)
+
+# Sentence/clause-wide resolution cues (rules_v1.2): 'cleared', 'resolved',
+# 'no longer' anywhere in the same clause negate the finding even across long lists.
+_CLAUSE_RESOLVED_RE = re.compile(
+    r"\b(?:has\s+cleared|have\s+cleared|cleared|"
+    r"has\s+resolved|have\s+resolved|is\s+resolved|are\s+resolved|resolved|"
+    r"no\s+longer)\b",
+    re.IGNORECASE,
+)
 
 # Post-negation cues appearing AFTER the finding inside the same clause.
 _POST_NEGATION_RE = re.compile(
     r"\b(?:"
     r"not\s+seen|not\s+identified|not\s+demonstrated|not\s+evident|not\s+present|"
     r"is\s+absent|are\s+absent|absent|"
-    r"has\s+resolved|have\s+resolved|is\s+resolved|are\s+resolved|resolved|"
-    r"has\s+cleared|have\s+cleared|cleared|is\s+clear|are\s+clear|"
+    r"is\s+clear|are\s+clear|unlikely|"
     r"ruled\s+out|excluded|negative"
     r")\b",
     re.IGNORECASE,
 )
 
-# Uncertainty cues appearing before or after the finding inside the same clause.
-_UNCERTAINTY_RE = re.compile(
+# Pre-uncertainty cues (rules_v1.2): only affect findings that come AFTER the cue,
+# so post-finding etiology phrases ('nodule ... suggestive of granuloma',
+# 'mass ... concerning for cancer') do NOT make the finding itself uncertain.
+_PRE_UNCERTAINTY_RE = re.compile(
     r"\b(?:"
     r"cannot\s+exclude|can\s+not\s+exclude|cannot\s+be\s+excluded|"
-    r"difficult\s+to\s+exclude|unable\s+to\s+exclude|"
+    r"difficult\s+to\s+(?:completely\s+|entirely\s+)?exclude|unable\s+to\s+exclude|"
     r"cannot\s+rule\s+out|can\s+not\s+rule\s+out|not\s+ruled\s+out|not\s+excluded|"
     r"may\s+represent|could\s+represent|may|might|"
-    r"possibly|possible|probable|probably|likely|unlikely|"
+    r"possibly|possible|probable|probably|likely|"
     r"suggestive\s+of|suggests|suggest|"
-    r"questionable|question\s+of|equivocal|borderline|"
+    r"questionable|question\s+of|question|equivocal|borderline|"
     r"suspicious\s+for|concern(?:ing)?\s+for|differential|consider|"
     r"versus|vs\.?"
     r")\b",
     re.IGNORECASE,
 )
 
-# Past / temporal ambiguity cues.
+# Post-uncertainty cues (rules_v1.2): only 'versus'/'vs.' and explicit post-hedges
+# on the finding itself (not etiology phrases like 'suggestive of' or 'concerning for').
+_POST_UNCERTAINTY_RE = re.compile(
+    r"\b(?:versus|vs\.?|cannot\s+be\s+excluded|not\s+excluded|not\s+ruled\s+out)\b",
+    re.IGNORECASE,
+)
+
+# Past / historical ambiguity cues (rules_v1.2): 'unchanged', 'stable', 'persistent',
+# 'again noted', and 'no significant change in' remain PRESENT; only truly historical
+# references ('prior', 'previously', 'history of') are marked past-uncertain.
 _PAST_MENTION_RE = re.compile(
-    r"\b(?:"
-    r"previously\s+seen|previously\s+noted|previously\s+described|previously|"
-    r"prior|history\s+of|unchanged|redemonstrated|again\s+noted|again\s+seen"
-    r")\b",
+    r"\b(?:previously\s+seen|previously\s+noted|previously\s+described|previously|prior|history\s+of)\b",
+    re.IGNORECASE,
+)
+
+# Non-determinable / meta-evaluation phrases (rules_v1.2): skip emitting a finding
+# mention when the sentence only says evaluation is limited or desired.
+_NON_DETERMINABLE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bevaluation\s+for\s+[^.;,]{0,60}\bis\s+limited\b", re.IGNORECASE),
+    re.compile(r"\blimited\s+evaluation\s+for\b", re.IGNORECASE),
+    re.compile(r"\bevaluation\s+for\s+[^.;,]{0,60}\bis\s+desired\b", re.IGNORECASE),
+)
+
+# Non-pulmonary modifiers immediately preceding bare 'mass(es)' (rules_v1.2).
+_EXCLUDED_MASS_PREFIX_RE = re.compile(
+    r"\b(?:thyroid|pericardial|pleural|chest[- ]wall|soft[- ]tissue|breast|mediastinal)\s+$",
     re.IGNORECASE,
 )
 
@@ -304,6 +340,23 @@ def _infer_laterality(
     return "unspecified"
 
 
+def _is_non_determinable(clause_text: str) -> bool:
+    """Return True if the clause only states that evaluation is limited or desired."""
+    return any(pat.search(clause_text) for pat in _NON_DETERMINABLE_PATTERNS)
+
+
+def _is_excluded_non_pulmonary_mass(
+    finding: str, matched_term: str, clause_text: str, rel_start: int
+) -> bool:
+    """Return True if bare 'mass(es)' is preceded by a non-pulmonary anatomical site."""
+    if finding != "pulmonary_nodule_or_mass":
+        return False
+    if matched_term.lower() not in ("mass", "masses"):
+        return False
+    pre_text = clause_text[:rel_start]
+    return bool(_EXCLUDED_MASS_PREFIX_RE.search(pre_text))
+
+
 def _classify_mention(
     clause_text: str, rel_start: int, rel_end: int
 ) -> tuple[str, bool]:
@@ -317,24 +370,28 @@ def _classify_mention(
     masked_pre = _PSEUDO_NEGATION_RE.sub(" ", pre_text)
     masked_post = _PSEUDO_NEGATION_RE.sub(" ", post_text[:60])
 
-    # 1. Explicit negation (pre, immediate 'clear ', or post) wins
-    #    (e.g. 'no suspicious nodules' -> absent, 'previously seen effusion has resolved' -> absent).
+    # 1. Explicit negation (pre, immediate 'clear ', clause-wide cleared/resolved/no longer,
+    #    or post-negation) wins.
     if (
         _PRE_NEGATION_RE.search(masked_pre)
         or _IMMEDIATE_CLEAR_NEG_RE.search(masked_pre)
+        or _CLAUSE_RESOLVED_RE.search(clause_text)
         or _POST_NEGATION_RE.search(masked_post)
     ):
         return "absent", is_past
 
-    # 2. Uncertainty cues (including masked pseudo-negations like 'cannot exclude').
-    if _UNCERTAINTY_RE.search(pre_text) or _UNCERTAINTY_RE.search(post_text[:60]):
+    # 2. Uncertainty cues BEFORE the finding, plus 'versus'/'vs.' (and explicit
+    #    post-hedges) AFTER the finding. Etiology phrases after the finding
+    #    ('suggestive of', 'concerning for') do NOT make the finding uncertain.
+    if _PRE_UNCERTAINTY_RE.search(pre_text) or _POST_UNCERTAINTY_RE.search(post_text[:45]):
         return "uncertain", is_past
 
-    # 3. Ambiguous past/temporal mentions without explicit negation.
+    # 3. Historical/past mentions ('prior', 'previously', 'history of') without negation.
     if is_past:
         return "uncertain", True
 
-    # 4. Default affirmative mention.
+    # 4. Default affirmative mention (including 'unchanged', 'stable', 'persistent',
+    #    'again noted', and 'no significant change in').
     return "present", False
 
 
@@ -376,6 +433,12 @@ def extract_findings_from_sentence(
             c_start, _, c_text = _find_clause_for_span(clauses, m_start, m_end)
             rel_start = m_start - c_start
             rel_end = m_end - c_start
+
+            # Skip non-determinable evaluation statements & non-pulmonary masses
+            if _is_non_determinable(c_text):
+                continue
+            if _is_excluded_non_pulmonary_mass(finding, matched_term, c_text, rel_start):
+                continue
 
             status, is_past = _classify_mention(c_text, rel_start, rel_end)
             laterality = _infer_laterality(finding, c_text, rel_start, rel_end)

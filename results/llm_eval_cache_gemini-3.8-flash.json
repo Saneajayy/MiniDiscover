@@ -1,0 +1,642 @@
+{
+  "2968": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "2467": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "371": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2958": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "1661": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2207": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "present",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3853": {
+    "pleural_effusion": "present",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2621": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "1691": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "uncertain",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "uncertain"
+  },
+  "971": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3142": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2231": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "598": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2644": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "2832": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "1943": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "absent"
+  },
+  "2544": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2801": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "3097": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "610": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2564": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "654": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3614": {
+    "pleural_effusion": "present",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "3356": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "415": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2095": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "3654": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "uncertain",
+    "atelectasis": "not_mentioned"
+  },
+  "2905": {
+    "pleural_effusion": "present",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2688": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2588": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "uncertain",
+    "atelectasis": "not_mentioned"
+  },
+  "406": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "3387": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "1317": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "3651": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2975": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "uncertain"
+  },
+  "3239": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3606": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "299": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3031": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2113": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "absent",
+    "atelectasis": "not_mentioned"
+  },
+  "3111": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2748": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "absent",
+    "atelectasis": "not_mentioned"
+  },
+  "3103": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "334": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "present",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "present"
+  },
+  "2268": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3249": {
+    "pleural_effusion": "present",
+    "pneumothorax": "absent",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "280": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "32": {
+    "pleural_effusion": "present",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2847": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "656": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3997": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "3585": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "not_mentioned",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "1111": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2662": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "1180": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "absent",
+    "atelectasis": "not_mentioned"
+  },
+  "1357": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "2218": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "absent",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "uncertain"
+  },
+  "802": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "uncertain",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "159": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3694": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "present",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2253": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "649": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3445": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "absent"
+  },
+  "2927": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2841": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "163": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "uncertain",
+    "atelectasis": "not_mentioned"
+  },
+  "2481": {
+    "pleural_effusion": "uncertain",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "present"
+  },
+  "1988": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "not_mentioned",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2910": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "absent",
+    "atelectasis": "not_mentioned"
+  },
+  "819": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3074": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "uncertain",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "379": {
+    "pleural_effusion": "present",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "present",
+    "consolidation_or_pneumonia": "present",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3893": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "2105": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "absent",
+    "atelectasis": "not_mentioned"
+  },
+  "97": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "1240": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "present",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "671": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "711": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "present",
+    "atelectasis": "not_mentioned"
+  },
+  "3574": {
+    "pleural_effusion": "absent",
+    "pneumothorax": "absent",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  },
+  "3499": {
+    "pleural_effusion": "not_mentioned",
+    "pneumothorax": "not_mentioned",
+    "cardiomegaly": "absent",
+    "consolidation_or_pneumonia": "absent",
+    "pulmonary_nodule_or_mass": "not_mentioned",
+    "atelectasis": "not_mentioned"
+  }
+}

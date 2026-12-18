@@ -1,0 +1,245 @@
+uid,finding,gold,naive_keyword,rules_rules_v1.2,llm_gemini-3.8-flash,clean_text_snippet
+2968,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: Right paratracheal stripe is denser and XXXX than normal. The XXXX are normal. Heart size normal. Lungs clear and expanded with no infiltrates.
+Impression: Right paratrac"
+2968,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: Right paratracheal stripe is denser and XXXX than normal. The XXXX are normal. Heart size normal. Lungs clear and expanded with no infiltrates.
+Impression: Right paratrac"
+2467,cardiomegaly,absent,present,absent,absent,"Findings: Negative for cardiac enlargement. Negative for vascular congestion. There are several small circular opacities in the right upper lung, some of which are centrally lucent"
+371,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: The lungs are clear. There is hyperinflation. Calcification is seen over the anterior mediastinum XXXX a calcified lymph node at is not identified on the PA projection. T
+371,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,Findings: The lungs are clear. There is hyperinflation. Calcification is seen over the anterior mediastinum XXXX a calcified lymph node at is not identified on the PA projection. T
+2958,cardiomegaly,absent,not_mentioned,absent,absent,Impression: Left lung clear. Heart size normal. No change right upper lobe volume loss and fibrosis. No change right upper lobe cavitation.
+2207,pleural_effusion,absent,present,absent,absent,Findings: Heart size is within normal limits. Tortuous thoracic aorta. There is patchy right base airspace disease. No pneumothorax or pleural effusion. There mild degenerative cha
+2207,pneumothorax,absent,present,absent,absent,Findings: Heart size is within normal limits. Tortuous thoracic aorta. There is patchy right base airspace disease. No pneumothorax or pleural effusion. There mild degenerative cha
+2207,cardiomegaly,absent,not_mentioned,absent,absent,Findings: Heart size is within normal limits. Tortuous thoracic aorta. There is patchy right base airspace disease. No pneumothorax or pleural effusion. There mild degenerative cha
+3853,pneumothorax,absent,present,absent,absent,Impression: Mild cardiomegaly. Densely calcified aorta. Prominence of the pulmonary outflow and XXXX most XXXX indicates enlarged pulmonary arteries and raise concern for pulmonary
+2621,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: Both lungs are clear and expanded. Heart and mediastinum normal.
+Impression: No active disease."
+2621,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: Both lungs are clear and expanded. Heart and mediastinum normal.
+Impression: No active disease."
+1691,pleural_effusion,absent,present,absent,uncertain,Findings: There are persistent low lung volumes. There is stable streaky left lower lobe airspace disease. Probable XXXX residual left pneumothorax. No large pleural effusion. Stab
+971,pleural_effusion,absent,present,absent,absent,"Findings: Normal heart size mediastinal contours. No focal airspace consolidation. No hyperexpansion of the lungs. No pleural effusion or pneumothorax.
+Impression: No acute cardiop"
+971,pneumothorax,absent,present,absent,absent,"Findings: Normal heart size mediastinal contours. No focal airspace consolidation. No hyperexpansion of the lungs. No pleural effusion or pneumothorax.
+Impression: No acute cardiop"
+971,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: Normal heart size mediastinal contours. No focal airspace consolidation. No hyperexpansion of the lungs. No pleural effusion or pneumothorax.
+Impression: No acute cardiop"
+971,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: Normal heart size mediastinal contours. No focal airspace consolidation. No hyperexpansion of the lungs. No pleural effusion or pneumothorax.
+Impression: No acute cardiop"
+3142,pleural_effusion,absent,present,absent,absent,"Findings: There is stable mild cardiomegaly without significant pulmonary vascular congestion. They're stable tortuosity of the aorta. There is no acute pulmonary consolidation, la"
+3142,pneumothorax,absent,present,absent,absent,"Findings: There is stable mild cardiomegaly without significant pulmonary vascular congestion. They're stable tortuosity of the aorta. There is no acute pulmonary consolidation, la"
+3142,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: There is stable mild cardiomegaly without significant pulmonary vascular congestion. They're stable tortuosity of the aorta. There is no acute pulmonary consolidation, la"
+598,cardiomegaly,absent,not_mentioned,absent,absent,Impression: Heart size is normal and the lungs are clear. Stable degenerative spurring of the thoracic spine. Clips overlie the right medial hilum.
+598,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,Impression: Heart size is normal and the lungs are clear. Stable degenerative spurring of the thoracic spine. Clips overlie the right medial hilum.
+2644,pneumothorax,absent,present,absent,absent,Findings: Mild cardiomegaly. Pulmonary vasculature is within normal limits. Costophrenic XXXX are XXXX. There is increased kyphotic curvature of the thoracic spine. Within the hear
+2832,pleural_effusion,absent,present,absent,absent,"Findings: There is stable cardiomegaly. The mediastinum is unremarkable. Atherosclerotic calcifications are present within the thoracic aorta. There is no pleural effusion, pneumot"
+2832,pneumothorax,absent,present,absent,absent,"Findings: There is stable cardiomegaly. The mediastinum is unremarkable. Atherosclerotic calcifications are present within the thoracic aorta. There is no pleural effusion, pneumot"
+2832,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: There is stable cardiomegaly. The mediastinum is unremarkable. Atherosclerotic calcifications are present within the thoracic aorta. There is no pleural effusion, pneumot"
+1943,pleural_effusion,absent,present,absent,absent,Findings: Heart size normal. Mediastinum unremarkable. Pulmonary vascularity within normal limits. Lungs symmetrically aerated without focal infiltrate or consolidation. Multiple s
+1943,pneumothorax,absent,present,absent,absent,Findings: Heart size normal. Mediastinum unremarkable. Pulmonary vascularity within normal limits. Lungs symmetrically aerated without focal infiltrate or consolidation. Multiple s
+1943,cardiomegaly,absent,not_mentioned,absent,absent,Findings: Heart size normal. Mediastinum unremarkable. Pulmonary vascularity within normal limits. Lungs symmetrically aerated without focal infiltrate or consolidation. Multiple s
+1943,consolidation_or_pneumonia,absent,present,absent,absent,Findings: Heart size normal. Mediastinum unremarkable. Pulmonary vascularity within normal limits. Lungs symmetrically aerated without focal infiltrate or consolidation. Multiple s
+2544,pleural_effusion,absent,present,absent,absent,Findings: Heart is mildly enlarged but stable. Pulmonary vascularity is normal. The patient is status post valve replacement. XXXX sternotomy XXXX intact. No focal airspace disease
+2544,pneumothorax,absent,present,absent,absent,Findings: Heart is mildly enlarged but stable. Pulmonary vascularity is normal. The patient is status post valve replacement. XXXX sternotomy XXXX intact. No focal airspace disease
+2544,consolidation_or_pneumonia,absent,present,absent,absent,Findings: Heart is mildly enlarged but stable. Pulmonary vascularity is normal. The patient is status post valve replacement. XXXX sternotomy XXXX intact. No focal airspace disease
+2801,pleural_effusion,absent,present,absent,absent,Impression: Suboptimal inspiration with mild bibasilar hypoventilation and some subsegmental atelectasis within right middle lobe. otherwise clear lungs with no acute airspace dise
+2801,consolidation_or_pneumonia,absent,present,absent,absent,Impression: Suboptimal inspiration with mild bibasilar hypoventilation and some subsegmental atelectasis within right middle lobe. otherwise clear lungs with no acute airspace dise
+3097,pleural_effusion,absent,present,absent,absent,Findings: The heart size and pulmonary vascularity appear within normal limits. Vascular calcification is identified. Calcified granuloma is present in the right lower lobe. No XXX
+3097,pneumothorax,absent,present,absent,absent,Findings: The heart size and pulmonary vascularity appear within normal limits. Vascular calcification is identified. Calcified granuloma is present in the right lower lobe. No XXX
+3097,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: The heart size and pulmonary vascularity appear within normal limits. Vascular calcification is identified. Calcified granuloma is present in the right lower lobe. No XXX
+3097,consolidation_or_pneumonia,absent,present,absent,absent,Findings: The heart size and pulmonary vascularity appear within normal limits. Vascular calcification is identified. Calcified granuloma is present in the right lower lobe. No XXX
+3097,pulmonary_nodule_or_mass,absent,present,absent,present,Findings: The heart size and pulmonary vascularity appear within normal limits. Vascular calcification is identified. Calcified granuloma is present in the right lower lobe. No XXX
+610,pleural_effusion,absent,present,absent,absent,Impression: No focal lung consolidation. No pneumothorax or large pleural effusion. There is marked cardiomegaly. Aortic calcifications consistent with atherosclerotic disease. Deg
+610,pneumothorax,absent,present,absent,absent,Impression: No focal lung consolidation. No pneumothorax or large pleural effusion. There is marked cardiomegaly. Aortic calcifications consistent with atherosclerotic disease. Deg
+610,consolidation_or_pneumonia,absent,present,absent,absent,Impression: No focal lung consolidation. No pneumothorax or large pleural effusion. There is marked cardiomegaly. Aortic calcifications consistent with atherosclerotic disease. Deg
+2564,pleural_effusion,absent,present,absent,absent,"Findings: Normal cardiac size and contour unremarkable mediastinal silhouette. Lungs clear, no airspace disease, pleural effusion, or pneumothorax. No active/acute cardiopulmonary "
+2564,pneumothorax,absent,present,absent,absent,"Findings: Normal cardiac size and contour unremarkable mediastinal silhouette. Lungs clear, no airspace disease, pleural effusion, or pneumothorax. No active/acute cardiopulmonary "
+2564,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: Normal cardiac size and contour unremarkable mediastinal silhouette. Lungs clear, no airspace disease, pleural effusion, or pneumothorax. No active/acute cardiopulmonary "
+2564,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: Normal cardiac size and contour unremarkable mediastinal silhouette. Lungs clear, no airspace disease, pleural effusion, or pneumothorax. No active/acute cardiopulmonary "
+654,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: Lungs are clear. Heart size normal. The XXXX are unremarkable.
+Impression: No acute cardiopulmonary finding."
+654,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: Lungs are clear. Heart size normal. The XXXX are unremarkable.
+Impression: No acute cardiopulmonary finding."
+3614,pneumothorax,absent,present,absent,absent,Findings: AP and lateral views were obtained. Bibasilar atelectasis and small left-sided pleural effusion. Stable cardiomegaly. No pneumothorax. Mild pulmonary vascular congestion.
+3356,pleural_effusion,absent,present,absent,absent,"Findings: The lungs are clear bilaterally without focal consolidation, pneumothorax, or effusion. Calcified granuloma noted in the right midlung. The heart size is within normal li"
+3356,pneumothorax,absent,present,absent,absent,"Findings: The lungs are clear bilaterally without focal consolidation, pneumothorax, or effusion. Calcified granuloma noted in the right midlung. The heart size is within normal li"
+3356,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The lungs are clear bilaterally without focal consolidation, pneumothorax, or effusion. Calcified granuloma noted in the right midlung. The heart size is within normal li"
+3356,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: The lungs are clear bilaterally without focal consolidation, pneumothorax, or effusion. Calcified granuloma noted in the right midlung. The heart size is within normal li"
+415,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The heart is normal in size. The mediastinum is unremarkable. The lungs are grossly clear. Bilateral breast prostheses are noted.
+Impression: No acute disease."
+415,consolidation_or_pneumonia,absent,not_mentioned,not_mentioned,absent,"Findings: The heart is normal in size. The mediastinum is unremarkable. The lungs are grossly clear. Bilateral breast prostheses are noted.
+Impression: No acute disease."
+2095,pleural_effusion,absent,present,absent,absent,"Findings: Patchy subsegmental atelectasis is seen bibasilar region, no evidence of pneumothorax or pleural effusion is present. The cardiomediastinal silhouette is unremarkable. Ol"
+2095,pneumothorax,absent,present,absent,absent,"Findings: Patchy subsegmental atelectasis is seen bibasilar region, no evidence of pneumothorax or pleural effusion is present. The cardiomediastinal silhouette is unremarkable. Ol"
+2095,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: Patchy subsegmental atelectasis is seen bibasilar region, no evidence of pneumothorax or pleural effusion is present. The cardiomediastinal silhouette is unremarkable. Ol"
+3654,pleural_effusion,absent,present,absent,absent,Findings: There is a 6 mm nodular opacity in the right upper lobe. This appears XXXX from the prior study. The lungs otherwise appear clear. No pleural effusion or pneumothorax is 
+3654,pneumothorax,absent,present,absent,absent,Findings: There is a 6 mm nodular opacity in the right upper lobe. This appears XXXX from the prior study. The lungs otherwise appear clear. No pleural effusion or pneumothorax is 
+3654,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: There is a 6 mm nodular opacity in the right upper lobe. This appears XXXX from the prior study. The lungs otherwise appear clear. No pleural effusion or pneumothorax is 
+3654,consolidation_or_pneumonia,absent,not_mentioned,not_mentioned,absent,Findings: There is a 6 mm nodular opacity in the right upper lobe. This appears XXXX from the prior study. The lungs otherwise appear clear. No pleural effusion or pneumothorax is 
+2905,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Impression: Right lung clear. Catheter tip in upper SVC. Heart size appears normal. Patient is a large left effusion extending up to the level of the aortic XXXX. The ordering phys
+2688,pleural_effusion,absent,present,absent,uncertain,"Findings: There is mild cardiomegaly. Aorta is heavily calcified and tortuous, consistent with atherosclerotic disease. There are diffuse increased interstitial opacities identifie"
+2688,pneumothorax,absent,present,absent,absent,"Findings: There is mild cardiomegaly. Aorta is heavily calcified and tortuous, consistent with atherosclerotic disease. There are diffuse increased interstitial opacities identifie"
+2588,pleural_effusion,absent,present,absent,uncertain,"Findings: No focal consolidation, pneumothorax or definite pleural effusion. Nodular density projected over the left base with no lateral view correlate XXXX secondary to soft tiss"
+2588,pneumothorax,absent,present,absent,absent,"Findings: No focal consolidation, pneumothorax or definite pleural effusion. Nodular density projected over the left base with no lateral view correlate XXXX secondary to soft tiss"
+2588,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: No focal consolidation, pneumothorax or definite pleural effusion. Nodular density projected over the left base with no lateral view correlate XXXX secondary to soft tiss"
+2588,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: No focal consolidation, pneumothorax or definite pleural effusion. Nodular density projected over the left base with no lateral view correlate XXXX secondary to soft tiss"
+406,pleural_effusion,absent,present,absent,uncertain,"Findings: Heart size normal. No pneumothorax, large pleural effusion, or focal airspace disease. Bony structures appear intact. Calcified right hilar nodules consistent with chroni"
+406,pneumothorax,absent,present,absent,absent,"Findings: Heart size normal. No pneumothorax, large pleural effusion, or focal airspace disease. Bony structures appear intact. Calcified right hilar nodules consistent with chroni"
+406,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: Heart size normal. No pneumothorax, large pleural effusion, or focal airspace disease. Bony structures appear intact. Calcified right hilar nodules consistent with chroni"
+406,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: Heart size normal. No pneumothorax, large pleural effusion, or focal airspace disease. Bony structures appear intact. Calcified right hilar nodules consistent with chroni"
+3387,pleural_effusion,absent,present,absent,absent,Findings: Cardiomediastinal silhouette is within normal limits. No acute bony abnormality is identified. There is slightly increased XXXX opacity of the right base compared to the 
+3387,pneumothorax,absent,present,absent,absent,Findings: Cardiomediastinal silhouette is within normal limits. No acute bony abnormality is identified. There is slightly increased XXXX opacity of the right base compared to the 
+3387,cardiomegaly,absent,not_mentioned,absent,absent,Findings: Cardiomediastinal silhouette is within normal limits. No acute bony abnormality is identified. There is slightly increased XXXX opacity of the right base compared to the 
+1317,pleural_effusion,absent,present,absent,absent,Findings: Lungs are clear. There is minimal atelectasis in the left base. No effusion or pneumothorax. Heart and mediastinal contours within normal limits. XXXX density foreign bod
+1317,pneumothorax,absent,present,absent,absent,Findings: Lungs are clear. There is minimal atelectasis in the left base. No effusion or pneumothorax. Heart and mediastinal contours within normal limits. XXXX density foreign bod
+1317,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Lungs are clear. There is minimal atelectasis in the left base. No effusion or pneumothorax. Heart and mediastinal contours within normal limits. XXXX density foreign bod
+1317,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,Findings: Lungs are clear. There is minimal atelectasis in the left base. No effusion or pneumothorax. Heart and mediastinal contours within normal limits. XXXX density foreign bod
+3651,pleural_effusion,absent,present,absent,absent,Findings: Blunting of the costophrenic XXXX XXXX represents scarring. No pleural effusion is identified on the lateral view. There is no focal consolidation. No pneumothorax is pre
+3651,pneumothorax,absent,present,absent,absent,Findings: Blunting of the costophrenic XXXX XXXX represents scarring. No pleural effusion is identified on the lateral view. There is no focal consolidation. No pneumothorax is pre
+3651,cardiomegaly,absent,not_mentioned,absent,absent,Findings: Blunting of the costophrenic XXXX XXXX represents scarring. No pleural effusion is identified on the lateral view. There is no focal consolidation. No pneumothorax is pre
+3651,consolidation_or_pneumonia,absent,present,absent,absent,Findings: Blunting of the costophrenic XXXX XXXX represents scarring. No pleural effusion is identified on the lateral view. There is no focal consolidation. No pneumothorax is pre
+2975,pleural_effusion,absent,present,absent,absent,Impression: Moderate enlargement of the heart XXXX. This shows significant interval increase in size from the remote XXXX comparison. XXXX cardiomegaly or pericardial fluid could h
+2975,pneumothorax,absent,present,absent,absent,Impression: Moderate enlargement of the heart XXXX. This shows significant interval increase in size from the remote XXXX comparison. XXXX cardiomegaly or pericardial fluid could h
+3239,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: Cardiac and mediastinal contours are within normal limits. The lungs are clear. Bony structures are intact.
+Impression: No acute preoperative findings."
+3239,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: Cardiac and mediastinal contours are within normal limits. The lungs are clear. Bony structures are intact.
+Impression: No acute preoperative findings."
+3606,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: Cardiac and mediastinal contours are within normal limits. The lungs are clear. Bony structures are intact.
+Impression: No acute findings."
+3606,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: Cardiac and mediastinal contours are within normal limits. The lungs are clear. Bony structures are intact.
+Impression: No acute findings."
+299,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: Cardiac and mediastinal contours are within normal limits. The lungs are clear. Bony structures are intact. Small hiatal hernia.
+Impression: No acute findings. Small hiat"
+299,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: Cardiac and mediastinal contours are within normal limits. The lungs are clear. Bony structures are intact. Small hiatal hernia.
+Impression: No acute findings. Small hiat"
+3031,pleural_effusion,absent,present,absent,absent,"Findings: The lungs are clear. The cardiomediastinal silhouette is within normal limits. No pneumothorax or pleural effusion.
+Impression: Negative chest."
+3031,pneumothorax,absent,present,absent,absent,"Findings: The lungs are clear. The cardiomediastinal silhouette is within normal limits. No pneumothorax or pleural effusion.
+Impression: Negative chest."
+3031,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The lungs are clear. The cardiomediastinal silhouette is within normal limits. No pneumothorax or pleural effusion.
+Impression: Negative chest."
+3031,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: The lungs are clear. The cardiomediastinal silhouette is within normal limits. No pneumothorax or pleural effusion.
+Impression: Negative chest."
+2113,pleural_effusion,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. Mild lung hyperinflation. There are no nodules or 
+2113,pneumothorax,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. Mild lung hyperinflation. There are no nodules or 
+2113,cardiomegaly,absent,not_mentioned,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. Mild lung hyperinflation. There are no nodules or 
+2113,consolidation_or_pneumonia,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. Mild lung hyperinflation. There are no nodules or 
+2113,pulmonary_nodule_or_mass,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. Mild lung hyperinflation. There are no nodules or 
+3111,pleural_effusion,absent,present,absent,uncertain,Findings: Stable appearance of previous XXXX sternotomy. Stable cardiomegaly. Stable mild bilateral interstitial opacities in which may represent mild pulmonary edema. No evidence 
+3111,pneumothorax,absent,present,absent,absent,Findings: Stable appearance of previous XXXX sternotomy. Stable cardiomegaly. Stable mild bilateral interstitial opacities in which may represent mild pulmonary edema. No evidence 
+2748,pleural_effusion,absent,present,absent,absent,Findings: The lungs are clear. There is no focal airspace consolidation. No suspicious pulmonary mass or nodule is identified. There is no pleural effusion or pneumothorax. Heart s
+2748,pneumothorax,absent,present,absent,absent,Findings: The lungs are clear. There is no focal airspace consolidation. No suspicious pulmonary mass or nodule is identified. There is no pleural effusion or pneumothorax. Heart s
+2748,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: The lungs are clear. There is no focal airspace consolidation. No suspicious pulmonary mass or nodule is identified. There is no pleural effusion or pneumothorax. Heart s
+2748,consolidation_or_pneumonia,absent,present,absent,absent,Findings: The lungs are clear. There is no focal airspace consolidation. No suspicious pulmonary mass or nodule is identified. There is no pleural effusion or pneumothorax. Heart s
+2748,pulmonary_nodule_or_mass,absent,present,absent,absent,Findings: The lungs are clear. There is no focal airspace consolidation. No suspicious pulmonary mass or nodule is identified. There is no pleural effusion or pneumothorax. Heart s
+3103,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Cardiomediastinal silhouette stable and unremarkable. Stable eventration of the right hemidiaphragm. There is redemonstration without significant interval change of mild 
+3103,consolidation_or_pneumonia,absent,present,absent,absent,Findings: Cardiomediastinal silhouette stable and unremarkable. Stable eventration of the right hemidiaphragm. There is redemonstration without significant interval change of mild 
+334,cardiomegaly,absent,not_mentioned,absent,absent,Impression: Heart size is normal. Left midlung small calcified granulomas unchanged. Persistent partial middle lobe atelectasis and infiltrate seen XXXX on the lateral
+2268,consolidation_or_pneumonia,absent,present,absent,absent,Impression: Status post mediastinal surgery. Cardiomegaly. Atherosclerotic disease of the thoracic aorta. Lung volumes are reduced. Suspicion for at XXXX XXXX bilateral pleural eff
+3249,pneumothorax,absent,present,absent,absent,Findings: The XXXX examination consists of frontal and lateral radiographs of the chest. Again seen is evidence of prior CABG. The cardiomediastinal contours are unchanged. XXXX XX
+3249,consolidation_or_pneumonia,absent,present,absent,absent,Findings: The XXXX examination consists of frontal and lateral radiographs of the chest. Again seen is evidence of prior CABG. The cardiomediastinal contours are unchanged. XXXX XX
+280,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: The heart and lungs have XXXX XXXX in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.
+Impression: No active disease."
+280,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: The heart and lungs have XXXX XXXX in the interval. Both lungs are clear and expanded. Heart and mediastinum normal.
+Impression: No active disease."
+32,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The heart is normal in size. The mediastinum is unremarkable. Mild blunting of right costophrenic XXXX. The lungs are otherwise grossly clear.
+Impression: No acute diseas"
+32,consolidation_or_pneumonia,absent,not_mentioned,not_mentioned,absent,"Findings: The heart is normal in size. The mediastinum is unremarkable. Mild blunting of right costophrenic XXXX. The lungs are otherwise grossly clear.
+Impression: No acute diseas"
+2847,pleural_effusion,absent,present,absent,absent,"Findings: The heart size is within normal limits. The thoracic aorta is tortuous, stable from the prior radiograph. Aortic stent graft overlies the descending thoracic aorta and up"
+2847,pneumothorax,absent,present,absent,absent,"Findings: The heart size is within normal limits. The thoracic aorta is tortuous, stable from the prior radiograph. Aortic stent graft overlies the descending thoracic aorta and up"
+2847,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The heart size is within normal limits. The thoracic aorta is tortuous, stable from the prior radiograph. Aortic stent graft overlies the descending thoracic aorta and up"
+2847,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: The heart size is within normal limits. The thoracic aorta is tortuous, stable from the prior radiograph. Aortic stent graft overlies the descending thoracic aorta and up"
+656,pleural_effusion,absent,present,absent,absent,Impression: Mild cardiomegaly as before with no effusions or overt evidence of CHF. Large lung volumes as before. No acute airspace disease. Stable mediastinal contour. No XXXX acu
+656,consolidation_or_pneumonia,absent,present,absent,absent,Impression: Mild cardiomegaly as before with no effusions or overt evidence of CHF. Large lung volumes as before. No acute airspace disease. Stable mediastinal contour. No XXXX acu
+3997,pleural_effusion,absent,present,absent,absent,"Findings: Heart size within normal limits. Small, nodular opacity in the right upper lobe. This does not look like an acute infiltrate, and more XXXX represents a granuloma. No pne"
+3997,pneumothorax,absent,present,absent,absent,"Findings: Heart size within normal limits. Small, nodular opacity in the right upper lobe. This does not look like an acute infiltrate, and more XXXX represents a granuloma. No pne"
+3997,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: Heart size within normal limits. Small, nodular opacity in the right upper lobe. This does not look like an acute infiltrate, and more XXXX represents a granuloma. No pne"
+3997,consolidation_or_pneumonia,absent,present,present,absent,"Findings: Heart size within normal limits. Small, nodular opacity in the right upper lobe. This does not look like an acute infiltrate, and more XXXX represents a granuloma. No pne"
+1111,pleural_effusion,absent,present,absent,uncertain,Findings: Lordotic projection and large body habitus. Limited mediastinal evaluation. Severe cardiomegaly. No visualized pneumothorax. No large effusion or airspace disease. No fra
+1111,pneumothorax,absent,present,absent,absent,Findings: Lordotic projection and large body habitus. Limited mediastinal evaluation. Severe cardiomegaly. No visualized pneumothorax. No large effusion or airspace disease. No fra
+1111,consolidation_or_pneumonia,absent,present,absent,absent,Findings: Lordotic projection and large body habitus. Limited mediastinal evaluation. Severe cardiomegaly. No visualized pneumothorax. No large effusion or airspace disease. No fra
+2662,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.
+Impression: No acute disease."
+2662,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: The heart is normal in size. The mediastinum is unremarkable. The lungs are clear.
+Impression: No acute disease."
+1180,pleural_effusion,absent,present,absent,absent,Findings: Heart size and pulmonary vascularity appear within normal limits. There is mild tortuosity to the descending thoracic aorta. The lungs are free of focal airspace disease.
+1180,pneumothorax,absent,present,absent,absent,Findings: Heart size and pulmonary vascularity appear within normal limits. There is mild tortuosity to the descending thoracic aorta. The lungs are free of focal airspace disease.
+1180,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Heart size and pulmonary vascularity appear within normal limits. There is mild tortuosity to the descending thoracic aorta. The lungs are free of focal airspace disease.
+1180,consolidation_or_pneumonia,absent,present,absent,absent,Findings: Heart size and pulmonary vascularity appear within normal limits. There is mild tortuosity to the descending thoracic aorta. The lungs are free of focal airspace disease.
+1180,pulmonary_nodule_or_mass,absent,present,absent,absent,Findings: Heart size and pulmonary vascularity appear within normal limits. There is mild tortuosity to the descending thoracic aorta. The lungs are free of focal airspace disease.
+1357,pleural_effusion,absent,present,absent,absent,"Findings: The lungs are clear bilaterally. Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion.. Cardiomegaly is noted and is stable compared to pri"
+1357,pneumothorax,absent,present,absent,absent,"Findings: The lungs are clear bilaterally. Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion.. Cardiomegaly is noted and is stable compared to pri"
+1357,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: The lungs are clear bilaterally. Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion.. Cardiomegaly is noted and is stable compared to pri"
+2218,pneumothorax,absent,present,absent,absent,Findings: The opacity at the left lung base appears stable from prior exam. There is elevation of the left hemidiaphragm is stable. The cardiomediastinal silhouette is enlarged but
+2218,consolidation_or_pneumonia,absent,present,absent,absent,Findings: The opacity at the left lung base appears stable from prior exam. There is elevation of the left hemidiaphragm is stable. The cardiomediastinal silhouette is enlarged but
+802,pleural_effusion,absent,present,absent,absent,"Impression: Exam quality limited by very low lung volumes on the frontal view and rotation. Cardiomediastinal silhouette accentuated by technical factors, heart size XXXX mildly en"
+159,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Chest. The heart and lungs have XXXX XXXX in the interval. Both lungs are clear and expanded. Heart and mediastinum normal. Left and right XXXX. Osteophytes are present a
+159,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,Findings: Chest. The heart and lungs have XXXX XXXX in the interval. Both lungs are clear and expanded. Heart and mediastinum normal. Left and right XXXX. Osteophytes are present a
+3694,pleural_effusion,absent,present,absent,absent,"Findings: Interval removal of left-sided chest tube. Small residual left apical pneumothorax has increased slightly in size the prior exam, now measuring approximately 0.9 cm from "
+3694,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: Interval removal of left-sided chest tube. Small residual left apical pneumothorax has increased slightly in size the prior exam, now measuring approximately 0.9 cm from "
+2253,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: There is hyperinflation of the lungs but they are clear. The heart and mediastinum are normal. The skeletal structures are normal. There are bilateral breast prostheses.
+"
+2253,consolidation_or_pneumonia,absent,not_mentioned,not_mentioned,absent,"Findings: There is hyperinflation of the lungs but they are clear. The heart and mediastinum are normal. The skeletal structures are normal. There are bilateral breast prostheses.
+"
+649,pneumothorax,absent,present,absent,absent,Findings: The heart size is normal. Mediastinal contours are within normal limits. Postsurgical changes of left hemithorax are stable. Skin XXXX have been removed since prior study
+649,cardiomegaly,absent,not_mentioned,absent,absent,Findings: The heart size is normal. Mediastinal contours are within normal limits. Postsurgical changes of left hemithorax are stable. Skin XXXX have been removed since prior study
+3445,pleural_effusion,absent,present,absent,absent,"Findings: No gross consolidation, atelectasis or infiltrate. No pleural fluid collection or pneumothorax. Cardiomediastinal silhouette is within normal limits. XXXX XXXX is intact."
+3445,pneumothorax,absent,present,absent,absent,"Findings: No gross consolidation, atelectasis or infiltrate. No pleural fluid collection or pneumothorax. Cardiomediastinal silhouette is within normal limits. XXXX XXXX is intact."
+3445,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: No gross consolidation, atelectasis or infiltrate. No pleural fluid collection or pneumothorax. Cardiomediastinal silhouette is within normal limits. XXXX XXXX is intact."
+3445,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: No gross consolidation, atelectasis or infiltrate. No pleural fluid collection or pneumothorax. Cardiomediastinal silhouette is within normal limits. XXXX XXXX is intact."
+3445,atelectasis,absent,present,absent,absent,"Findings: No gross consolidation, atelectasis or infiltrate. No pleural fluid collection or pneumothorax. Cardiomediastinal silhouette is within normal limits. XXXX XXXX is intact."
+2927,cardiomegaly,absent,not_mentioned,absent,absent,Impression: heart size normal. Lungs are clear. Bilateral nipple shadows. Right paratracheal calcifications due to old histoplasmosis. XXXX overlies the common bile duct.
+2927,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,Impression: heart size normal. Lungs are clear. Bilateral nipple shadows. Right paratracheal calcifications due to old histoplasmosis. XXXX overlies the common bile duct.
+2841,pleural_effusion,absent,present,absent,absent,"Findings: The heart is normal in size and contour. The lungs are clear, without evidence of infiltrate. There is no pneumothorax or effusion.
+Impression: No acute cardiopulmonary d"
+2841,pneumothorax,absent,present,absent,absent,"Findings: The heart is normal in size and contour. The lungs are clear, without evidence of infiltrate. There is no pneumothorax or effusion.
+Impression: No acute cardiopulmonary d"
+2841,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The heart is normal in size and contour. The lungs are clear, without evidence of infiltrate. There is no pneumothorax or effusion.
+Impression: No acute cardiopulmonary d"
+2841,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: The heart is normal in size and contour. The lungs are clear, without evidence of infiltrate. There is no pneumothorax or effusion.
+Impression: No acute cardiopulmonary d"
+163,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: There are no airspace opacities to suggest pneumonia. There is a vague nodular like opacity in the right midlung measuring 1.2 cm projecting through the posterior 7th and
+163,consolidation_or_pneumonia,absent,present,absent,absent,Findings: There are no airspace opacities to suggest pneumonia. There is a vague nodular like opacity in the right midlung measuring 1.2 cm projecting through the posterior 7th and
+163,pulmonary_nodule_or_mass,absent,present,absent,uncertain,Findings: There are no airspace opacities to suggest pneumonia. There is a vague nodular like opacity in the right midlung measuring 1.2 cm projecting through the posterior 7th and
+2481,pleural_effusion,absent,present,absent,uncertain,Findings: Heart size is upper limits of normal. Aorta is tortuous. There is elevation of the left hemidiaphragm. There is a posterior basilar XXXX opacity seen on lateral XXXX XXXX
+2481,pneumothorax,absent,present,absent,absent,Findings: Heart size is upper limits of normal. Aorta is tortuous. There is elevation of the left hemidiaphragm. There is a posterior basilar XXXX opacity seen on lateral XXXX XXXX
+2481,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Heart size is upper limits of normal. Aorta is tortuous. There is elevation of the left hemidiaphragm. There is a posterior basilar XXXX opacity seen on lateral XXXX XXXX
+2481,consolidation_or_pneumonia,absent,not_mentioned,not_mentioned,absent,Findings: Heart size is upper limits of normal. Aorta is tortuous. There is elevation of the left hemidiaphragm. There is a posterior basilar XXXX opacity seen on lateral XXXX XXXX
+1988,consolidation_or_pneumonia,absent,present,absent,absent,Impression: Stable appearing chest with low lung volumes. Reticulonodular changes in left lung base and periphery of left lung most XXXX representing chronic inflammatory change. A
+2910,pleural_effusion,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. There are no nodules or masses. No visible pneumot
+2910,pneumothorax,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. There are no nodules or masses. No visible pneumot
+2910,cardiomegaly,absent,not_mentioned,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. There are no nodules or masses. No visible pneumot
+2910,consolidation_or_pneumonia,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. There are no nodules or masses. No visible pneumot
+2910,pulmonary_nodule_or_mass,absent,present,absent,absent,Findings: The heart size is normal. The mediastinal contour is within normal limits. The lungs are free of any focal infiltrates. There are no nodules or masses. No visible pneumot
+819,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: Both lungs are clear and expanded area heart and mediastinum are normal. Incidental note XXXX of bilateral breast implants.
+Impression: No active cardiopulmonary disease."
+819,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: Both lungs are clear and expanded area heart and mediastinum are normal. Incidental note XXXX of bilateral breast implants.
+Impression: No active cardiopulmonary disease."
+3074,pleural_effusion,absent,present,absent,absent,Findings: Sequelae of old granulomatous disease. Vague patchy opacity in the right midlung which may represent early pneumonia. No pleural effusions or pneumothoraces. Heart and me
+3074,pneumothorax,absent,present,absent,absent,Findings: Sequelae of old granulomatous disease. Vague patchy opacity in the right midlung which may represent early pneumonia. No pleural effusions or pneumothoraces. Heart and me
+3074,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Sequelae of old granulomatous disease. Vague patchy opacity in the right midlung which may represent early pneumonia. No pleural effusions or pneumothoraces. Heart and me
+3893,pleural_effusion,absent,present,absent,absent,Findings: There are mildly diminished lung volumes. Cardiac silhouette is normal in size. Normal mediastinal contour and pulmonary vasculature. The lungs are without focal airspace
+3893,pneumothorax,absent,present,absent,absent,Findings: There are mildly diminished lung volumes. Cardiac silhouette is normal in size. Normal mediastinal contour and pulmonary vasculature. The lungs are without focal airspace
+3893,cardiomegaly,absent,not_mentioned,absent,absent,Findings: There are mildly diminished lung volumes. Cardiac silhouette is normal in size. Normal mediastinal contour and pulmonary vasculature. The lungs are without focal airspace
+3893,consolidation_or_pneumonia,absent,present,absent,absent,Findings: There are mildly diminished lung volumes. Cardiac silhouette is normal in size. Normal mediastinal contour and pulmonary vasculature. The lungs are without focal airspace
+2105,pleural_effusion,absent,present,absent,absent,"Impression: Heart size is normal. Lungs are clear. Calcified 5 mm granuloma in the left midlung. Status post resection of left upper lobe. No adenopathy, nodules, or masses. No eff"
+2105,cardiomegaly,absent,not_mentioned,absent,absent,"Impression: Heart size is normal. Lungs are clear. Calcified 5 mm granuloma in the left midlung. Status post resection of left upper lobe. No adenopathy, nodules, or masses. No eff"
+2105,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Impression: Heart size is normal. Lungs are clear. Calcified 5 mm granuloma in the left midlung. Status post resection of left upper lobe. No adenopathy, nodules, or masses. No eff"
+2105,pulmonary_nodule_or_mass,absent,present,absent,absent,"Impression: Heart size is normal. Lungs are clear. Calcified 5 mm granuloma in the left midlung. Status post resection of left upper lobe. No adenopathy, nodules, or masses. No eff"
+97,cardiomegaly,absent,not_mentioned,not_mentioned,absent,"Findings: The cardiac contours are normal. The lungs are clear. Thoracic spondylosis.
+Impression: No acute process."
+97,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Findings: The cardiac contours are normal. The lungs are clear. Thoracic spondylosis.
+Impression: No acute process."
+1240,pneumothorax,absent,present,absent,absent,Findings: Feeding tube passes below the left hemidiaphragm. Left subclavian central line tip is at the upper SVC. Shunt tubing courses along the anterior left hemithorax. There is 
+1240,cardiomegaly,absent,not_mentioned,absent,absent,Findings: Feeding tube passes below the left hemidiaphragm. Left subclavian central line tip is at the upper SVC. Shunt tubing courses along the anterior left hemithorax. There is 
+671,pleural_effusion,absent,present,absent,absent,Findings: XXXX XXXX and lateral chest examination was obtained. The heart silhouette is normal in size and contour. There are calcified mediastinal perihilar pulmonary nodules cons
+671,pneumothorax,absent,present,absent,absent,Findings: XXXX XXXX and lateral chest examination was obtained. The heart silhouette is normal in size and contour. There are calcified mediastinal perihilar pulmonary nodules cons
+671,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: XXXX XXXX and lateral chest examination was obtained. The heart silhouette is normal in size and contour. There are calcified mediastinal perihilar pulmonary nodules cons
+671,consolidation_or_pneumonia,absent,present,absent,absent,Findings: XXXX XXXX and lateral chest examination was obtained. The heart silhouette is normal in size and contour. There are calcified mediastinal perihilar pulmonary nodules cons
+711,pleural_effusion,absent,present,absent,absent,Findings: Calcified granulomas are noted within the lung bases and stable compared with prior study. The cardiac silhouette and mediastinal contours are within normal limits. There
+711,pneumothorax,absent,present,absent,absent,Findings: Calcified granulomas are noted within the lung bases and stable compared with prior study. The cardiac silhouette and mediastinal contours are within normal limits. There
+711,cardiomegaly,absent,not_mentioned,not_mentioned,absent,Findings: Calcified granulomas are noted within the lung bases and stable compared with prior study. The cardiac silhouette and mediastinal contours are within normal limits. There
+3574,pleural_effusion,absent,present,absent,absent,"Findings: The cardiomediastinal silhouette is normal in size and contour. No focal consolidation, pneumothorax or large pleural effusion. Suspected XXXX artifact over the bilateral"
+3574,pneumothorax,absent,present,absent,absent,"Findings: The cardiomediastinal silhouette is normal in size and contour. No focal consolidation, pneumothorax or large pleural effusion. Suspected XXXX artifact over the bilateral"
+3574,cardiomegaly,absent,not_mentioned,absent,absent,"Findings: The cardiomediastinal silhouette is normal in size and contour. No focal consolidation, pneumothorax or large pleural effusion. Suspected XXXX artifact over the bilateral"
+3574,consolidation_or_pneumonia,absent,present,absent,absent,"Findings: The cardiomediastinal silhouette is normal in size and contour. No focal consolidation, pneumothorax or large pleural effusion. Suspected XXXX artifact over the bilateral"
+3499,consolidation_or_pneumonia,absent,not_mentioned,absent,absent,"Impression: Comparison XXXX, XXXX. Well-expanded and clear lungs. Mediastinal contour within normal limits. No acute cardiopulmonary abnormality identified. Stable chest."

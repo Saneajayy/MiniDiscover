@@ -8,7 +8,7 @@
 - [x] **Phase 4: Query interpretation** — Completed (2026-12-18)
 - [x] **Phase 5: Cohort view and grounded summary** — Completed (2026-12-18)
 - [x] **Phase 6: Review layer (AI vs approved)** — Completed (2026-12-18)
-- [ ] **Phase 7: Honest evaluation** — In progress (Step 1 complete: `rules_v1.2` FROZEN, blind 80-report CSV generated at `data/eval_to_label.csv`; awaiting Ajay's hand-labelled `data/eval_labelled.csv`)
+- [x] **Phase 7: Honest evaluation** — Completed (2026-12-18)
 - [ ] **Phase 8: Optional add-ons**
 - [ ] **Phase 9: Streamlit app, README and demo**
 
@@ -86,10 +86,13 @@
 - Wired the human review layer into `src/store.py` (`get_latest_reviews_for_uids`, `get_recent_approved_labels`, `record_review_decision`) and `app.py` (reviewer name input, distinct color-coded badges for `AI-derived, unreviewed` vs `Approved · <reviewer>` vs `Rejected · <reviewer>`, per-mention Accept/Reject buttons, and a separate `approved_labels` audit log panel).
 - Added `tests/test_review.py` verifying row-for-row immutability of `ai_findings` before and after multiple Accept/Reject decisions; **68/68 tests passing**.
 
-## Phase 7 Status (Step 1 Complete)
-- **`rules_v1.2` is formally FROZEN** as git tag **`rules-v1.2-frozen`** (commit `d96e918`) prior to hand-labelling. Any later extractor change must be a new version reported separately.
-- Generated **leak-free** blind stratified evaluation spreadsheet `data/eval_to_label.csv` (`scripts/create_eval_sample.py`, `seed=42`): **175 unique UIDs excluded** programmatically (every UID in spot-checks, unit tests, Phase 0–5 samples, and `PROGRESS.md`; saved to `results/eval_excluded_uids.json`), 0 overlap verified by unit test. Contains 80 unique unseen studies (10 keyword-matched per finding × 6 + 20 random normal-looking), shuffled, with strictly blank columns for the 6 findings.
-- Implemented evaluation pipeline (`src/eval.py`, `scripts/run_eval.py`, `tests/test_eval.py`; **71/71 tests passing**). Ready to run 3-way evaluation (naive keyword vs frozen `rules_v1.2` vs `gemini-3.8-flash`) as soon as Ajay saves `data/eval_labelled.csv`.
+## Phase 7 Summary (Completed)
+- **`rules_v1.2` is formally FROZEN** as git tag **`rules-v1.2-frozen`** (commit `d96e918`) prior to hand-labelling.
+- Evaluated 80 unseen hand-labelled reports (`data/eval_labelled.csv`, **175 previously seen UIDs excluded** in `results/eval_excluded_uids.json`) with one reproducible command (`.venv/bin/python scripts/run_eval.py`):
+  - **`naive_keyword`:** Micro-F1 = **0.3498** (P=0.2120, R=1.0000, 4-class acc=53.8%)
+  - **`rules_rules_v1.2` (frozen):** Micro-F1 = **0.8810** (P=0.8222, R=0.9487, 4-class acc=91.0%)
+  - **`llm_gemini-3.8-flash`:** Micro-F1 = **0.8409** (P=0.7551, R=0.9487, 4-class acc=93.5%)
+- Saved `results/eval_metrics.csv`, `results/negation_disagreements.csv` (206 rows), `results/eval_f1_comparison.png`, `results/llm_eval_cache_gemini-3.8-flash.json`, and `results/error_analysis.md` (with real UIDs and honest small-sample caveats: `pneumothorax` has only 1 present case in the held-out set).
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

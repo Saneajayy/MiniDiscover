@@ -82,6 +82,7 @@ def test_hybrid_retriever_returns_expected_fields() -> None:
         top_k=5,
     )
     assert out["total_matches"] > 0
+    assert "keyword_match_count" in out and out["keyword_match_count"] >= 0
     assert 1 <= len(out["results"]) <= 5
     first = out["results"][0]
     for key in ("uid", "score", "matched_evidence", "structured_findings", "thumbnail_path"):

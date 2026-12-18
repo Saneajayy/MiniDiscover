@@ -156,7 +156,7 @@ def render_app() -> None:
     with btn_col:
         st.write("")
         st.write("")
-        reparse_clicked = st.button("Interpret Query", use_container_width=True)
+        reparse_clicked = st.button("Interpret Query", width="stretch")
 
     if not query.strip():
         st.info("Enter a plain-English query above to search radiology reports.")
@@ -236,7 +236,7 @@ def render_app() -> None:
     add_col, ft_col = st.columns([1, 4])
     with add_col:
         st.write("")
-        if st.button("+ Add Filter", use_container_width=True):
+        if st.button("+ Add Filter", width="stretch"):
             used = {x["finding"] for x in st.session_state["editable_constraints"]}
             next_f = next((f for f in SUPPORTED_FINDINGS if f not in used), SUPPORTED_FINDINGS[0])
             st.session_state["editable_constraints"].append(
@@ -272,12 +272,24 @@ def render_app() -> None:
         top_k=top_k,
     )
     total_matches = search_out["total_matches"]
+    keyword_match_count = search_out.get("keyword_match_count", total_matches)
     results = search_out["results"]
 
     st.divider()
-    st.subheader(
-        f"Retrieved Cohort ({total_matches:,} matching studies; showing top {len(results)})"
-    )
+    if constraints and free_text.strip():
+        st.subheader(
+            f"Retrieved Cohort ({total_matches:,} match structured filters; "
+            f"{keyword_match_count:,} also match free-text keywords — showing top {len(results)})"
+        )
+    elif not constraints and free_text.strip():
+        st.subheader(
+            f"Retrieved Cohort (ranked {total_matches:,} studies by semantic + keyword similarity; "
+            f"{keyword_match_count:,} contain query keywords — showing top {len(results)})"
+        )
+    else:
+        st.subheader(
+            f"Retrieved Cohort ({total_matches:,} matching studies; showing top {len(results)})"
+        )
 
     # Graceful empty-results handling
     if not results:
@@ -347,7 +359,7 @@ def render_app() -> None:
                 "Top Evidence Sentence": top_ev,
             }
         )
-    st.dataframe(pd.DataFrame(table_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(table_rows), width="stretch", hide_index=True)
 
     # Detailed per-study cohort cards with thumbnails, highlighted evidence & review buttons
     st.subheader("Study Evidence, Thumbnails & Human Review Layer")
@@ -366,7 +378,7 @@ def render_app() -> None:
                     st.image(
                         thumb,
                         caption=f"UID {r['uid']} ({r['default_projection']})",
-                        use_container_width=True,
+                        width="stretch",
                     )
                 else:
                     st.caption(f"Thumbnail unavailable\n(`{r['thumbnail_path']}`)")
@@ -405,7 +417,7 @@ def render_app() -> None:
                             if st.button(
                                 "Accept",
                                 key=f"acc_{ai_id}_{rank}",
-                                use_container_width=True,
+                                width="stretch",
                             ):
                                 wconn = get_connection(DEFAULT_DB_PATH)
                                 try:
@@ -422,7 +434,7 @@ def render_app() -> None:
                             if st.button(
                                 "Reject",
                                 key=f"rej_{ai_id}_{rank}",
-                                use_container_width=True,
+                                width="stretch",
                             ):
                                 wconn = get_connection(DEFAULT_DB_PATH)
                                 try:
@@ -446,7 +458,7 @@ def render_app() -> None:
         expanded=False,
     ):
         if recent_log:
-            st.dataframe(pd.DataFrame(recent_log), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(recent_log), width="stretch", hide_index=True)
         else:
             st.caption(
                 "No human review decisions recorded yet. Click Accept or Reject on any AI finding above."

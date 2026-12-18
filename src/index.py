@@ -29,6 +29,9 @@ DEFAULT_INDEX_DIR = Path("data/index")
 RRF_K = 60
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
+_STOPWORDS = frozenset(
+    {"a", "an", "and", "are", "at", "by", "for", "in", "is", "no", "of", "on", "or", "the", "to", "with"}
+)
 
 
 @dataclass(frozen=True)
@@ -282,11 +285,13 @@ class HybridRetriever:
             if not allowed_uids:
                 return {
                     "total_matches": 0,
+                    "keyword_match_count": 0,
                     "results": [],
                     "ranking_query": self._build_ranking_query(free_text, constraints),
                 }
 
             ranking_query = self._build_ranking_query(free_text, constraints)
+            keyword_match_count = len(allowed_uids)
             if ranking_query:
                 # BM25 scores over all studies
                 q_tokens = tokenize(ranking_query)
@@ -294,6 +299,22 @@ class HybridRetriever:
                 bm25_idx = np.argsort(-bm25_scores, kind="mergesort")
                 bm25_order = [self.uids[int(i)] for i in bm25_idx]
                 bm25_rank_map = {u: r for r, u in enumerate(bm25_order, start=1)}
+
+                # Count how many allowed studies actually match free-text content keywords (BM25 > 0)
+                if free_text.strip():
+                    ft_tokens = [t for t in tokenize(free_text) if t not in _STOPWORDS] or tokenize(free_text)
+                    ft_scores = np.asarray(self.bm25.get_scores(ft_tokens), dtype=np.float32)
+                    keyword_match_count = sum(
+                        1
+                        for i, u in enumerate(self.uids)
+                        if u in allowed_uids and float(ft_scores[i]) > 0.0
+                    )
+                else:
+                    keyword_match_count = sum(
+                        1
+                        for i, u in enumerate(self.uids)
+                        if u in allowed_uids and float(bm25_scores[i]) > 0.0
+                    )
 
                 # Dense FAISS search over all studies
                 q_emb = self.model.encode(
@@ -340,6 +361,7 @@ class HybridRetriever:
             )
             return {
                 "total_matches": len(ranked_uids),
+                "keyword_match_count": int(keyword_match_count),
                 "results": results,
                 "ranking_query": ranking_query,
             }

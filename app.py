@@ -1,10 +1,13 @@
-"""Report-to-Cohort: Streamlit App (Phase 5: Cohort View & Grounded Summary).
+"""Report-to-Cohort: Streamlit App (Phases 5 & 6: Cohort View, Grounded Summary & Review Layer).
 
-Phase 6 will add the AI-vs-Approved human review layer, and Phase 9 will add
-editable interpretation chips and final polish.
+Separates AI-derived extractions (`ai_findings`) from human review decisions
+(`approved_labels`). Human Accept/Reject actions write ONLY to `approved_labels`
+and never overwrite `ai_findings`.
 """
 
 from __future__ import annotations
+
+import html
 
 import pandas as pd
 import streamlit as st
@@ -17,7 +20,13 @@ from src.cohort import (
 from src.extract import EXTRACTOR_VERSION, FINDING_DISPLAY_NAMES
 from src.index import DEFAULT_INDEX_DIR, HybridRetriever
 from src.query import DEFAULT_GEMINI_MODEL, interpret_query
-from src.store import DEFAULT_DB_PATH, get_connection
+from src.store import (
+    DEFAULT_DB_PATH,
+    get_connection,
+    get_latest_reviews_for_uids,
+    get_recent_approved_labels,
+    record_review_decision,
+)
 
 NOTICE = "Research prototype. Not a diagnostic device. Outputs are not diagnoses."
 
@@ -27,8 +36,8 @@ def get_retriever() -> HybridRetriever:
     return HybridRetriever(index_dir=DEFAULT_INDEX_DIR, db_path=DEFAULT_DB_PATH)
 
 
-@st.cache_data
 def get_dataset_stats() -> dict[str, int]:
+    """Fetch live counts from SQLite (not cached so review counts update immediately)."""
     conn = get_connection(DEFAULT_DB_PATH)
     try:
         n_studies = conn.execute("SELECT COUNT(*) FROM studies").fetchone()[0]
@@ -41,6 +50,35 @@ def get_dataset_stats() -> dict[str, int]:
         }
     finally:
         conn.close()
+
+
+def _badge_html(text: str, bg: str, fg: str, border: str) -> str:
+    return (
+        f'<span style="display:inline-block;padding:2px 8px;margin-right:6px;'
+        f'border-radius:12px;font-size:0.8rem;font-weight:600;'
+        f'background:{bg};color:{fg};border:1px solid {border};">'
+        f"{html.escape(text)}</span>"
+    )
+
+
+def _review_badge(review: dict | None) -> str:
+    if review is None:
+        return _badge_html("AI-derived, unreviewed", "#fff7e6", "#ad6800", "#ffd591")
+    if review["decision"] == "accepted":
+        ts = str(review["reviewed_at"])[:19].replace("T", " ")
+        return _badge_html(
+            f"Approved · {review['reviewer_name']} ({ts}Z)",
+            "#f6ffed",
+            "#237804",
+            "#b7eb8f",
+        )
+    ts = str(review["reviewed_at"])[:19].replace("T", " ")
+    return _badge_html(
+        f"Rejected · {review['reviewer_name']} ({ts}Z)",
+        "#fff1f0",
+        "#a8071a",
+        "#ffa39e",
+    )
 
 
 def render_app() -> None:
@@ -57,17 +95,20 @@ def render_app() -> None:
 
     stats = get_dataset_stats()
 
-    # Sidebar: dataset stats, settings, and notice
+    # Sidebar: dataset stats, settings, reviewer identity, and notice
     with st.sidebar:
         st.header("Dataset & Pipeline")
         st.metric("Studies indexed", f"{stats['studies']:,}")
-        st.metric("AI finding mentions", f"{stats['ai_mentions']:,}")
+        st.metric("AI finding mentions (immutable)", f"{stats['ai_mentions']:,}")
         st.metric("Human review decisions", f"{stats['approved_labels']:,}")
         st.caption(f"Extractor version: `{EXTRACTOR_VERSION}`")
         st.caption(f"LLM model: `{DEFAULT_GEMINI_MODEL}`")
         st.divider()
+        reviewer_name = st.text_input("Reviewer name", value="Ajay Kumar")
         use_llm = st.toggle("Use Gemini LLM for query parsing", value=True)
-        top_k = st.slider("Max studies to display", min_value=5, max_value=50, value=10, step=5)
+        top_k = st.slider(
+            "Max studies to display", min_value=5, max_value=50, value=10, step=5
+        )
         st.divider()
         st.info(NOTICE)
 
@@ -101,7 +142,7 @@ def render_app() -> None:
                 label = FINDING_DISPLAY_NAMES.get(c.finding, c.finding)
                 lat_part = f" | side={c.laterality}" if c.laterality else ""
                 chip_parts.append(f"`{label}: {c.status}{lat_part}`")
-            st.markdown(" **Filters:** " + " &nbsp; ".join(chip_parts))
+            st.markdown("**Filters:** " + " &nbsp; ".join(chip_parts))
         else:
             st.markdown("**Filters:** *(none — free-text semantic + keyword search only)*")
 
@@ -124,7 +165,9 @@ def render_app() -> None:
     results = search_out["results"]
 
     st.divider()
-    st.subheader(f"Retrieved Cohort ({total_matches:,} matching studies; showing top {len(results)})")
+    st.subheader(
+        f"Retrieved Cohort ({total_matches:,} matching studies; showing top {len(results)})"
+    )
 
     # Graceful empty-results handling
     if not results:
@@ -137,8 +180,21 @@ def render_app() -> None:
             st.warning(refusal["summary"])
         return
 
+    # Load latest human review statuses from approved_labels (kept separate from ai_findings)
+    conn = get_connection(DEFAULT_DB_PATH)
+    try:
+        latest_reviews = get_latest_reviews_for_uids(
+            conn, [int(r["uid"]) for r in results]
+        )
+        recent_log = get_recent_approved_labels(conn, limit=30)
+    finally:
+        conn.close()
+
     # Optional grounded cohort summary
-    with st.expander("Optional: Generate Grounded Cohort Summary (strictly from retrieved reports)", expanded=False):
+    with st.expander(
+        "Optional: Generate Grounded Cohort Summary (strictly from retrieved reports)",
+        expanded=False,
+    ):
         st.caption(
             "Summarizes only the retrieved report texts with `[uid=...]` citations. "
             "Never adds external medical facts and refuses when nothing is retrieved."
@@ -163,6 +219,7 @@ def render_app() -> None:
     # Compact overview table of studies
     table_rows = []
     for rank, r in enumerate(results, 1):
+        n_rev = sum(1 for m in r["ai_mentions"] if m["id"] in latest_reviews)
         sf_summary = ", ".join(
             f"{FINDING_DISPLAY_NAMES.get(sf['finding'], sf['finding'])}: {sf['status']}"
             + (f" ({sf['laterality']})" if sf["laterality"] != "unspecified" else "")
@@ -175,14 +232,21 @@ def render_app() -> None:
                 "Study UID": r["uid"],
                 "RRF Score": r["score"],
                 "View": r["default_projection"] or "—",
-                "Structured Findings (AI-derived, unreviewed)": sf_summary or "—",
+                "Reviewed Mentions": f"{n_rev}/{len(r['ai_mentions'])}",
+                "Structured Findings (AI-derived)": sf_summary or "—",
                 "Top Evidence Sentence": top_ev,
             }
         )
     st.dataframe(pd.DataFrame(table_rows), use_container_width=True, hide_index=True)
 
-    # Detailed per-study cohort cards with thumbnails & highlighted evidence
-    st.subheader("Study Evidence & Thumbnails")
+    # Detailed per-study cohort cards with thumbnails, highlighted evidence & review buttons
+    st.subheader("Study Evidence, Thumbnails & Human Review Layer")
+    st.caption(
+        "Every extraction starts as **AI-derived, unreviewed** (`ai_findings`). "
+        "Clicking **Accept** or **Reject** writes a timestamped decision to the separate "
+        "`approved_labels` table without ever altering `ai_findings`."
+    )
+
     for rank, r in enumerate(results, 1):
         with st.container(border=True):
             c_img, c_body = st.columns([1, 4])
@@ -208,17 +272,75 @@ def render_app() -> None:
                     ev_html = format_highlighted_html(ev["sentence"], ev["spans"])
                     st.markdown(f"&bull; {ev_html}", unsafe_allow_html=True)
 
-                # Structured findings badges (AI-derived, unreviewed)
-                if r["structured_findings"]:
-                    badges = []
-                    for sf in r["structured_findings"]:
-                        name = FINDING_DISPLAY_NAMES.get(sf["finding"], sf["finding"])
-                        lat = f" · {sf['laterality']}" if sf["laterality"] != "unspecified" else ""
-                        badges.append(f"`{name}: {sf['status']}{lat} [AI-derived, unreviewed]`")
-                    st.markdown("**Structured findings:** " + " ".join(badges))
+                # Per-mention AI findings with AI-vs-Approved badges & Accept/Reject buttons
+                if r["ai_mentions"]:
+                    st.markdown("**Extracted Findings (AI vs Human Review):**")
+                    for m in r["ai_mentions"]:
+                        ai_id = int(m["id"])
+                        review = latest_reviews.get(ai_id)
+                        name = FINDING_DISPLAY_NAMES.get(m["finding"], m["finding"])
+                        lat = (
+                            f" · {m['laterality']}"
+                            if m["laterality"] != "unspecified"
+                            else ""
+                        )
+
+                        col_desc, col_acc, col_rej = st.columns([5, 1, 1])
+                        with col_desc:
+                            badge = _review_badge(review)
+                            st.markdown(
+                                f"{badge} **{name}**: `{m['status']}`{lat} "
+                                f"— *\"{m['evidence_sentence']}\"*",
+                                unsafe_allow_html=True,
+                            )
+                        with col_acc:
+                            if st.button(
+                                "Accept",
+                                key=f"acc_{ai_id}_{rank}",
+                                use_container_width=True,
+                            ):
+                                wconn = get_connection(DEFAULT_DB_PATH)
+                                try:
+                                    record_review_decision(
+                                        wconn,
+                                        ai_finding_id=ai_id,
+                                        decision="accepted",
+                                        reviewer_name=reviewer_name,
+                                    )
+                                finally:
+                                    wconn.close()
+                                st.rerun()
+                        with col_rej:
+                            if st.button(
+                                "Reject",
+                                key=f"rej_{ai_id}_{rank}",
+                                use_container_width=True,
+                            ):
+                                wconn = get_connection(DEFAULT_DB_PATH)
+                                try:
+                                    record_review_decision(
+                                        wconn,
+                                        ai_finding_id=ai_id,
+                                        decision="rejected",
+                                        reviewer_name=reviewer_name,
+                                    )
+                                finally:
+                                    wconn.close()
+                                st.rerun()
 
                 with st.expander("Full cleaned report text"):
                     st.text(r["clean_text"])
+
+    # Separate Human Review Audit Log
+    st.divider()
+    with st.expander(
+        f"Human Review Audit Log (`approved_labels` table — {stats['approved_labels']} total decisions)",
+        expanded=False,
+    ):
+        if recent_log:
+            st.dataframe(pd.DataFrame(recent_log), use_container_width=True, hide_index=True)
+        else:
+            st.caption("No human review decisions recorded yet. Click Accept or Reject on any AI finding above.")
 
 
 if __name__ == "__main__":

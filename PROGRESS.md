@@ -7,7 +7,7 @@
 - [x] **Phase 3: Indexing and retrieval** — Completed (2026-12-18)
 - [x] **Phase 4: Query interpretation** — Completed (2026-12-18)
 - [x] **Phase 5: Cohort view and grounded summary** — Completed (2026-12-18)
-- [ ] **Phase 6: Review layer (AI vs approved)**
+- [x] **Phase 6: Review layer (AI vs approved)** — Completed (2026-12-18)
 - [ ] **Phase 7: Honest evaluation**
 - [ ] **Phase 8: Optional add-ons**
 - [ ] **Phase 9: Streamlit app, README and demo**
@@ -81,6 +81,10 @@
 - Implemented zero-extract thumbnail loading (`load_thumbnail_bytes`): checks `data/images/images_normalized/` first, then streams PNGs directly from `data/images.zip` via `zipfile` + Pillow resizing (`<=260px`) with 0 extra disk usage.
 - Implemented `generate_grounded_summary()` using `gemini-3.8-flash` (with deterministic `extractive_fallback`): cites `[uid=...]` for every claim, validates cited UIDs against the retrieved set, and **refuses without calling the LLM** when the retrieved cohort is empty.
 - Streamlit UI (`app.py`) displays the required non-diagnostic notice, dataset stats sidebar, transparent query interpretation, result count, overview table, optional grounded summary, graceful empty state, and per-study cards with X-ray thumbnails, `<mark>` highlighted evidence, and structured findings.
+
+## Phase 6 Summary
+- Wired the human review layer into `src/store.py` (`get_latest_reviews_for_uids`, `get_recent_approved_labels`, `record_review_decision`) and `app.py` (reviewer name input, distinct color-coded badges for `AI-derived, unreviewed` vs `Approved · <reviewer>` vs `Rejected · <reviewer>`, per-mention Accept/Reject buttons, and a separate `approved_labels` audit log panel).
+- Added `tests/test_review.py` verifying row-for-row immutability of `ai_findings` before and after multiple Accept/Reject decisions; **68/68 tests passing**.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

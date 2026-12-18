@@ -273,3 +273,54 @@ def record_review_decision(
             ),
         )
         return int(cur.lastrowid)
+
+
+def get_latest_reviews_for_uids(
+    conn: sqlite3.Connection, uids: list[int]
+) -> dict[int, dict[str, Any]]:
+    """Return {ai_finding_id: latest approved_labels row} for the given study uids."""
+    if not uids:
+        return {}
+    placeholders = ",".join("?" for _ in uids)
+    rows = conn.execute(
+        f"""
+        SELECT al.id, al.ai_finding_id, al.uid, al.finding, al.decision,
+               al.reviewer_name, al.notes, al.reviewed_at
+        FROM approved_labels al
+        INNER JOIN (
+            SELECT ai_finding_id, MAX(id) AS max_id
+            FROM approved_labels
+            WHERE uid IN ({placeholders})
+            GROUP BY ai_finding_id
+        ) latest ON al.id = latest.max_id
+        """,
+        [int(u) for u in uids],
+    ).fetchall()
+    return {int(r["ai_finding_id"]): dict(r) for r in rows}
+
+
+def get_recent_approved_labels(
+    conn: sqlite3.Connection, limit: int = 50
+) -> list[dict[str, Any]]:
+    """Return recent human decisions from approved_labels (separate from ai_findings)."""
+    rows = conn.execute(
+        """
+        SELECT
+            al.id AS review_id,
+            al.ai_finding_id,
+            al.uid,
+            al.finding,
+            af.status AS ai_status,
+            af.laterality AS ai_laterality,
+            al.decision,
+            al.reviewer_name,
+            al.notes,
+            al.reviewed_at
+        FROM approved_labels al
+        JOIN ai_findings af ON af.id = al.ai_finding_id
+        ORDER BY al.id DESC
+        LIMIT ?
+        """,
+        (int(limit),),
+    ).fetchall()
+    return [dict(r) for r in rows]

@@ -9,8 +9,8 @@
 - [x] **Phase 5: Cohort view and grounded summary** — Completed (2026-12-18)
 - [x] **Phase 6: Review layer (AI vs approved)** — Completed (2026-12-18)
 - [x] **Phase 7: Honest evaluation** — Completed (2026-12-18)
-- [ ] **Phase 8: Optional add-ons**
-- [ ] **Phase 9: Streamlit app, README and demo**
+- [-] **Phase 8: Optional add-ons** — Skipped (per user request)
+- [x] **Phase 9: Streamlit app, README and demo** — Completed (2026-12-18)
 
 ---
 
@@ -93,6 +93,12 @@
   - **`rules_rules_v1.2` (frozen):** Micro-F1 = **0.8810** (P=0.8222, R=0.9487, 4-class acc=91.0%)
   - **`llm_gemini-3.8-flash`:** Micro-F1 = **0.8409** (P=0.7551, R=0.9487, 4-class acc=93.5%)
 - Saved `results/eval_metrics.csv`, `results/negation_disagreements.csv` (206 rows), `results/eval_f1_comparison.png`, `results/llm_eval_cache_gemini-3.8-flash.json`, and `results/error_analysis.md` (with real UIDs and honest small-sample caveats: `pneumothorax` has only 1 present case in the held-out set).
+
+## Phase 9 Summary (Completed)
+- Upgraded `app.py` with **editable query interpretation chips** (edit finding/status/laterality, add/remove filters, edit free-text terms, and re-run immediately), alongside thumbnails streamed from `data/images.zip`, `<mark>` highlighted evidence, optional `[uid]`-grounded summary, AI-vs-Approved human review buttons, and visible non-diagnostic notice.
+- Completed `README.md` with all required sections, CC BY-NC-ND 4.0 dataset licence, architecture diagram, one-command stage runners, real Phase 7 metrics table & chart, real failure cases, honest limitations, and future work.
+- Created 90-second `docs/demo_script.md` with 3 real working queries + 1 honest failure (`emphysema with cardiomegaly` + held-out `uid=3694`).
+- Streamlit app launched on `http://localhost:8501` for Ajay to take screenshots into `results/`. All **71/71 tests passing**.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

@@ -16,6 +16,7 @@ from src.eval import (
 from src.extract import SUPPORTED_FINDINGS
 
 SAMPLE_CSV = Path(__file__).resolve().parent.parent / "data" / "eval_to_label.csv"
+EXCLUDED_JSON = Path(__file__).resolve().parent.parent / "results" / "eval_excluded_uids.json"
 
 
 def test_normalize_human_label_handles_variants_and_rejects_invalid() -> None:
@@ -77,6 +78,8 @@ def test_compute_metrics_and_negation_disagreements() -> None:
 
 @pytest.mark.skipif(not SAMPLE_CSV.exists(), reason="Run scripts/create_eval_sample.py first")
 def test_blind_labelling_csv_has_80_unique_studies_and_blank_labels() -> None:
+    import json
+
     with SAMPLE_CSV.open("r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert len(rows) == 80
@@ -85,3 +88,8 @@ def test_blind_labelling_csv_has_80_unique_studies_and_blank_labels() -> None:
     for r in rows:
         for finding in SUPPORTED_FINDINGS:
             assert r[finding] == "", f"Expected blank label for uid={r['uid']} finding={finding}"
+
+    if EXCLUDED_JSON.exists():
+        excluded = set(json.loads(EXCLUDED_JSON.read_text(encoding="utf-8"))["excluded_uids"])
+        overlap = set(uids) & excluded
+        assert not overlap, f"Eval CSV overlaps with excluded/seen UIDs: {sorted(overlap)}"

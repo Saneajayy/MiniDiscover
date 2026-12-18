@@ -87,8 +87,8 @@
 - Added `tests/test_review.py` verifying row-for-row immutability of `ai_findings` before and after multiple Accept/Reject decisions; **68/68 tests passing**.
 
 ## Phase 7 Status (Step 1 Complete)
-- **`rules_v1.2` is formally FROZEN** as of 2026-12-18 (commit `d96e918`) prior to hand-labelling. Any later extractor change must be a new version reported separately.
-- Generated blind stratified evaluation spreadsheet `data/eval_to_label.csv` (`scripts/create_eval_sample.py`, `seed=42`): 80 unique studies (10 keyword-matched per finding × 6 + 20 random normal-looking), shuffled, with strictly blank columns for the 6 findings.
+- **`rules_v1.2` is formally FROZEN** as git tag **`rules-v1.2-frozen`** (commit `d96e918`) prior to hand-labelling. Any later extractor change must be a new version reported separately.
+- Generated **leak-free** blind stratified evaluation spreadsheet `data/eval_to_label.csv` (`scripts/create_eval_sample.py`, `seed=42`): **175 unique UIDs excluded** programmatically (every UID in spot-checks, unit tests, Phase 0–5 samples, and `PROGRESS.md`; saved to `results/eval_excluded_uids.json`), 0 overlap verified by unit test. Contains 80 unique unseen studies (10 keyword-matched per finding × 6 + 20 random normal-looking), shuffled, with strictly blank columns for the 6 findings.
 - Implemented evaluation pipeline (`src/eval.py`, `scripts/run_eval.py`, `tests/test_eval.py`; **71/71 tests passing**). Ready to run 3-way evaluation (naive keyword vs frozen `rules_v1.2` vs `gemini-3.8-flash`) as soon as Ajay saves `data/eval_labelled.csv`.
 
 ## Known Issues / Open Items

@@ -5,7 +5,7 @@
 - [x] **Phase 1: Parsing and cleaning** — Completed (2026-12-18)
 - [x] **Phase 2: Finding extraction with negation and uncertainty** — Completed (2026-12-18, `rules_v1.2` ready to freeze)
 - [x] **Phase 3: Indexing and retrieval** — Completed (2026-12-18)
-- [ ] **Phase 4: Query interpretation**
+- [x] **Phase 4: Query interpretation** — Completed (2026-12-18)
 - [ ] **Phase 5: Cohort view and grounded summary**
 - [ ] **Phase 6: Review layer (AI vs approved)**
 - [ ] **Phase 7: Honest evaluation**
@@ -67,6 +67,14 @@
 - Indexed all 3,851 studies in `data/index/` with `BM25Okapi` (`rank_bm25`) + L2-normalized `sentence-transformers/all-MiniLM-L6-v2` (384-dim) in `faiss.IndexFlatIP`, fused via Reciprocal Rank Fusion (`k=60`) and filtered against SQLite `study_findings`.
 - Fixed macOS arm64 OpenMP/MPS segfault between `torch` and `faiss-cpu` by pinning `OMP_NUM_THREADS=1` and loading `SentenceTransformer` on `device="cpu"` (builds in 22s).
 - Tested 12 diverse queries (negation, laterality, uncertainty, multi-constraint, and unsupported free-text terms); documented known weaknesses (pure free-text queries report `total_matches=3851` since no hard filter applies; anatomical sub-lobar qualifiers like `"lower lobe"` are not yet kept in `free_text` by the simple rule parser — Phase 4 LLM interpreter will handle this cleanly).
+
+## Phase 4 Summary
+- Implemented Gemini structured JSON query interpreter (`src/query.py`, default model **`gemini-3.8-flash`**, verified against official Gemini API docs and live `client.models.list()`) using `google-genai` + strict Pydantic `QueryInterpretationSchema` (`Literal` enum over only the 6 supported findings) + automatic `rules_fallback` when API fails, JSON is invalid, or `GOOGLE_API_KEY` is missing.
+- Updated `parse_query_rules()` to preserve sub-lobar anatomical modifiers (`lower lobe`, `upper lobe`, `apical`, etc.) in `free_text`, and added `.env.example` + `.env` loader (`GOOGLE_API_KEY` stays git-ignored in `.env`).
+- Evaluated on **18 benchmark queries** (`scripts/eval_query_parser.py --live` & `tests/test_query.py`):
+  - **Rule-based fallback:** `18/18 (100.0%)`
+  - **Live `gemini-3.8-flash`:** `18/18 (100.0%)` (`18/18` live API calls succeeded without fallback).
+- Added unit tests for schema validation (rejects invented findings like `emphysema` and malformed JSON) and clean fallback behavior; **62/62 tests passing**.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

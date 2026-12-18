@@ -8,7 +8,7 @@
 - [x] **Phase 4: Query interpretation** — Completed (2026-12-18)
 - [x] **Phase 5: Cohort view and grounded summary** — Completed (2026-12-18)
 - [x] **Phase 6: Review layer (AI vs approved)** — Completed (2026-12-18)
-- [ ] **Phase 7: Honest evaluation**
+- [ ] **Phase 7: Honest evaluation** — In progress (Step 1 complete: `rules_v1.2` FROZEN, blind 80-report CSV generated at `data/eval_to_label.csv`; awaiting Ajay's hand-labelled `data/eval_labelled.csv`)
 - [ ] **Phase 8: Optional add-ons**
 - [ ] **Phase 9: Streamlit app, README and demo**
 
@@ -85,6 +85,11 @@
 ## Phase 6 Summary
 - Wired the human review layer into `src/store.py` (`get_latest_reviews_for_uids`, `get_recent_approved_labels`, `record_review_decision`) and `app.py` (reviewer name input, distinct color-coded badges for `AI-derived, unreviewed` vs `Approved · <reviewer>` vs `Rejected · <reviewer>`, per-mention Accept/Reject buttons, and a separate `approved_labels` audit log panel).
 - Added `tests/test_review.py` verifying row-for-row immutability of `ai_findings` before and after multiple Accept/Reject decisions; **68/68 tests passing**.
+
+## Phase 7 Status (Step 1 Complete)
+- **`rules_v1.2` is formally FROZEN** as of 2026-12-18 (commit `d96e918`) prior to hand-labelling. Any later extractor change must be a new version reported separately.
+- Generated blind stratified evaluation spreadsheet `data/eval_to_label.csv` (`scripts/create_eval_sample.py`, `seed=42`): 80 unique studies (10 keyword-matched per finding × 6 + 20 random normal-looking), shuffled, with strictly blank columns for the 6 findings.
+- Implemented evaluation pipeline (`src/eval.py`, `scripts/run_eval.py`, `tests/test_eval.py`; **71/71 tests passing**). Ready to run 3-way evaluation (naive keyword vs frozen `rules_v1.2` vs `gemini-3.8-flash`) as soon as Ajay saves `data/eval_labelled.csv`.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

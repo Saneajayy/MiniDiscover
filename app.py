@@ -98,6 +98,7 @@ def _sync_interpretation_state(query: str, use_llm: bool, force: bool = False) -
 
     parsed = interpret_query(query, use_llm=use_llm)
     st.session_state["last_parsed_sig"] = sig
+    st.session_state["parse_gen"] = st.session_state.get("parse_gen", 0) + 1
     st.session_state["parser_used"] = parsed["parser_used"]
     st.session_state["fallback_reason"] = parsed.get("fallback_reason")
     st.session_state["unsupported_terms"] = list(parsed.get("unsupported_terms", []))
@@ -183,6 +184,7 @@ def render_app() -> None:
     editable_list: list[dict[str, Any]] = st.session_state.get("editable_constraints", [])
     updated_list: list[dict[str, Any]] = []
     remove_idx: int | None = None
+    gen = st.session_state.get("parse_gen", 0)
 
     if editable_list:
         for idx, item in enumerate(editable_list):
@@ -193,7 +195,7 @@ def render_app() -> None:
                     options=list(SUPPORTED_FINDINGS),
                     index=list(SUPPORTED_FINDINGS).index(item["finding"]),
                     format_func=lambda k: FINDING_DISPLAY_NAMES.get(k, k),
-                    key=f"chip_f_{idx}",
+                    key=f"chip_f_{gen}_{idx}",
                     label_visibility="collapsed" if idx > 0 else "visible",
                 )
             with c2:
@@ -201,7 +203,7 @@ def render_app() -> None:
                     "Status",
                     options=STATUS_OPTIONS,
                     index=STATUS_OPTIONS.index(item["status"]),
-                    key=f"chip_s_{idx}",
+                    key=f"chip_s_{gen}_{idx}",
                     label_visibility="collapsed" if idx > 0 else "visible",
                 )
             with c3:
@@ -211,19 +213,20 @@ def render_app() -> None:
                     "Laterality",
                     options=lat_opts,
                     index=lat_opts.index(cur_lat),
-                    key=f"chip_l_{idx}",
+                    key=f"chip_l_{gen}_{idx}",
                     label_visibility="collapsed" if idx > 0 else "visible",
                 )
             with c4:
                 if idx == 0:
                     st.write("")
-                if st.button("✕", key=f"chip_del_{idx}", help="Remove this filter"):
+                if st.button("✕", key=f"chip_del_{gen}_{idx}", help="Remove this filter"):
                     remove_idx = idx
             updated_list.append({"finding": f_val, "status": s_val, "laterality": l_val})
 
         if remove_idx is not None:
             updated_list.pop(remove_idx)
             st.session_state["editable_constraints"] = updated_list
+            st.session_state["parse_gen"] = gen + 1
             st.session_state["chips_edited"] = True
             st.rerun()
         elif updated_list != editable_list:
@@ -242,13 +245,14 @@ def render_app() -> None:
             st.session_state["editable_constraints"].append(
                 {"finding": next_f, "status": "present", "laterality": "any"}
             )
+            st.session_state["parse_gen"] = gen + 1
             st.session_state["chips_edited"] = True
             st.rerun()
     with ft_col:
         free_text = st.text_input(
             "Free-text semantic terms (optional — refines BM25 + dense ranking):",
             value=st.session_state.get("editable_free_text", ""),
-            key="free_text_input",
+            key=f"free_text_input_{gen}",
         )
         if free_text != st.session_state.get("editable_free_text", ""):
             st.session_state["editable_free_text"] = free_text

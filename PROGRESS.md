@@ -6,7 +6,7 @@
 - [x] **Phase 2: Finding extraction with negation and uncertainty** — Completed (2026-12-18, `rules_v1.2` ready to freeze)
 - [x] **Phase 3: Indexing and retrieval** — Completed (2026-12-18)
 - [x] **Phase 4: Query interpretation** — Completed (2026-12-18)
-- [ ] **Phase 5: Cohort view and grounded summary**
+- [x] **Phase 5: Cohort view and grounded summary** — Completed (2026-12-18)
 - [ ] **Phase 6: Review layer (AI vs approved)**
 - [ ] **Phase 7: Honest evaluation**
 - [ ] **Phase 8: Optional add-ons**
@@ -75,6 +75,12 @@
   - **Rule-based fallback:** `18/18 (100.0%)`
   - **Live `gemini-3.8-flash`:** `18/18 (100.0%)` (`18/18` live API calls succeeded without fallback).
 - Added unit tests for schema validation (rejects invented findings like `emphysema` and malformed JSON) and clean fallback behavior; **62/62 tests passing**.
+
+## Phase 5 Summary
+- Built cohort presentation & grounded summary module (`src/cohort.py`), Streamlit cohort UI (`app.py`), live smoke-test (`scripts/test_grounded_summary.py`), and unit tests (`tests/test_cohort.py`; **66/66 tests passing**).
+- Implemented zero-extract thumbnail loading (`load_thumbnail_bytes`): checks `data/images/images_normalized/` first, then streams PNGs directly from `data/images.zip` via `zipfile` + Pillow resizing (`<=260px`) with 0 extra disk usage.
+- Implemented `generate_grounded_summary()` using `gemini-3.8-flash` (with deterministic `extractive_fallback`): cites `[uid=...]` for every claim, validates cited UIDs against the retrieved set, and **refuses without calling the LLM** when the retrieved cohort is empty.
+- Streamlit UI (`app.py`) displays the required non-diagnostic notice, dataset stats sidebar, transparent query interpretation, result count, overview table, optional grounded summary, graceful empty state, and per-study cards with X-ray thumbnails, `<mark>` highlighted evidence, and structured findings.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

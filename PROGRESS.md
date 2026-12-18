@@ -3,8 +3,8 @@
 ## Phase Status
 - [x] **Phase 0: Setup and data audit** — Completed (2026-12-18)
 - [x] **Phase 1: Parsing and cleaning** — Completed (2026-12-18)
-- [x] **Phase 2: Finding extraction with negation and uncertainty** — Completed (2026-12-18)
-- [ ] **Phase 3: Indexing and retrieval**
+- [x] **Phase 2: Finding extraction with negation and uncertainty** — Completed (2026-12-18, `rules_v1.2` ready to freeze)
+- [x] **Phase 3: Indexing and retrieval** — Completed (2026-12-18)
 - [ ] **Phase 4: Query interpretation**
 - [ ] **Phase 5: Cohort view and grounded summary**
 - [ ] **Phase 6: Review layer (AI vs approved)**
@@ -61,6 +61,12 @@
   - `pulmonary_nodule_or_mass`: 144 present | 196 absent | 19 uncertain | **1 conflict** (12 present+absent)
   - `atelectasis`: 294 present | 13 absent | 79 uncertain | **0 conflict** (1 present+absent)
 - **Rule-freeze commitment (anti-leakage):** `rules_v1.2` is ready to freeze before Phase 7 hand-labelling begins. Any post-labelling change must be versioned separately (e.g., `rules_v1.3`) and reported side-by-side with the frozen version.
+
+## Phase 3 Summary
+- Built hybrid retrieval engine (`src/index.py`), rule-based query parser (`src/query.py` — also ready as Phase 4 fallback), index builder (`scripts/build_index.py`), search CLI (`scripts/search_cli.py`), 12-query smoke test (`scripts/test_10_queries.py`), and unit/integration tests (`tests/test_index.py`; 57/57 total tests passing).
+- Indexed all 3,851 studies in `data/index/` with `BM25Okapi` (`rank_bm25`) + L2-normalized `sentence-transformers/all-MiniLM-L6-v2` (384-dim) in `faiss.IndexFlatIP`, fused via Reciprocal Rank Fusion (`k=60`) and filtered against SQLite `study_findings`.
+- Fixed macOS arm64 OpenMP/MPS segfault between `torch` and `faiss-cpu` by pinning `OMP_NUM_THREADS=1` and loading `SentenceTransformer` on `device="cpu"` (builds in 22s).
+- Tested 12 diverse queries (negation, laterality, uncertainty, multi-constraint, and unsupported free-text terms); documented known weaknesses (pure free-text queries report `total_matches=3851` since no hard filter applies; anatomical sub-lobar qualifiers like `"lower lobe"` are not yet kept in `free_text` by the simple rule parser — Phase 4 LLM interpreter will handle this cleanly).
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

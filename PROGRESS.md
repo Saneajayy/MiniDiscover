@@ -2,7 +2,7 @@
 
 ## Phase Status
 - [x] **Phase 0: Setup and data audit** — Completed (2026-12-18)
-- [ ] **Phase 1: Parsing and cleaning**
+- [x] **Phase 1: Parsing and cleaning** — Completed (2026-12-18)
 - [ ] **Phase 2: Finding extraction with negation and uncertainty**
 - [ ] **Phase 3: Indexing and retrieval**
 - [ ] **Phase 4: Query interpretation**
@@ -31,6 +31,14 @@
 - Use `/opt/homebrew/bin/python3.12` for `.venv` to meet Python 3.10+ requirement (system `/usr/bin/python3` is 3.9.6).
 - Install packages incrementally as phases need them and keep `requirements.txt` pinned via `pip freeze`.
 - Keep `data/` git-ignored.
+- **Phase 1 (25 empty studies):** Studies missing both `findings` and `impression` (where `indication` and `comparison` are also `NaN`) are kept with `has_report_text=False` and `clean_text="[No findings or impression text available.]"` instead of silently dropping them or leaking auto-coded `MeSH`/`Problems`.
+- **Phase 1 (storage format):** Save cleaned studies to `data/cleaned_studies.jsonl` so nested sentence lists (`{sentence_idx, section, text, start, end}`) and image lists stay native JSON without extra dependencies.
+- **Phase 1 (thumbnails):** Prefer `Frontal` view sorted deterministically by filename (3,689 studies); fall back to `Lateral` for the 162 studies with no Frontal view, recording `default_projection`.
+
+## Phase 1 Summary
+- Implemented `src/parsing.py`, CLI `scripts/run_parsing.py`, and tests `tests/test_parsing.py` (+ `pyproject.toml` for `pytest` import path).
+- Generated `data/cleaned_studies.jsonl`: 3,851 studies, 22,383 sentences (avg 5.81/study), 1,780 studies flagged with `has_xxxx=True`.
+- Verified all 5 unit + full-dataset offset tests pass (`clean_text[start:end] == sentence["text"]` for all 22,383 sentences).
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

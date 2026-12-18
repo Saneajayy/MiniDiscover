@@ -3,7 +3,7 @@
 ## Phase Status
 - [x] **Phase 0: Setup and data audit** — Completed (2026-12-18)
 - [x] **Phase 1: Parsing and cleaning** — Completed (2026-12-18)
-- [ ] **Phase 2: Finding extraction with negation and uncertainty**
+- [x] **Phase 2: Finding extraction with negation and uncertainty** — Completed (2026-12-18)
 - [ ] **Phase 3: Indexing and retrieval**
 - [ ] **Phase 4: Query interpretation**
 - [ ] **Phase 5: Cohort view and grounded summary**
@@ -39,6 +39,23 @@
 - Implemented `src/parsing.py`, CLI `scripts/run_parsing.py`, and tests `tests/test_parsing.py` (+ `pyproject.toml` for `pytest` import path).
 - Generated `data/cleaned_studies.jsonl`: 3,851 studies, 22,383 sentences (avg 5.81/study), 1,780 studies flagged with `has_xxxx=True`.
 - Verified all 5 unit + full-dataset offset tests pass (`clean_text[start:end] == sentence["text"]` for all 22,383 sentences).
+
+## Phase 2 Summary
+- Implemented NegEx-style extractor (`src/extract.py`, `EXTRACTOR_VERSION="rules_v1.0"`), SQLite storage (`src/store.py`), CLI (`scripts/run_extraction.py`), and 31 unit tests (`tests/test_extract.py`).
+- Populated `data/cohort.db` with 3,851 studies and 12,928 `ai_findings` mentions (2,899 template-normal, 95 past/temporal). `approved_labels` table created separately for Phase 6.
+- Per-finding counts (mentions / unique studies):
+  - `pleural_effusion`: 210 (134) present | 2,757 (2,729) absent | 67 (51) uncertain
+  - `pneumothorax`: 34 (24) present | 2,629 (2,598) absent | 5 (4) uncertain
+  - `cardiomegaly`: 392 (274) present | 1,712 (1,701) absent | 62 (56) uncertain
+  - `consolidation_or_pneumonia`: 330 (212) present | 3,401 (2,965) absent | 179 (119) uncertain
+  - `pulmonary_nodule_or_mass`: 180 (123) present | 353 (210) absent | 87 (70) uncertain
+  - `atelectasis`: 374 (281) present | 13 (13) absent | 143 (117) uncertain
+- Documented rule choices:
+  - Clause splitting on `;` and contrast conjunctions (`but`, `however`, `except`, `although`, etc.) scopes list negation without bleeding past contrasts.
+  - Pseudo-negations (`cannot exclude`, `no change in`, etc.) masked before negation matching.
+  - Template normals (`lungs are clear` -> `consolidation_or_pneumonia=absent`; `normal heart size` / `cardiomediastinal silhouette is unremarkable` -> `cardiomegaly=absent`) flagged with `is_template_normal=True`.
+  - Past/temporal mentions (`previously seen`, `unchanged`, `prior`, `history of`) flagged with `is_past_mention=True` and marked `uncertain` unless explicitly negated/resolved (`absent`).
+- Known weakness spotted in real data: dictation typos omitting prepositions (e.g., `uid=3440`: `"Lungs are expanded and clear airspace disease."` missing `"of"`) can cause a false-positive `present` extraction.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

@@ -31,7 +31,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-EXTRACTOR_VERSION = "rules_v1.0"
+EXTRACTOR_VERSION = "rules_v1.1"
 
 SUPPORTED_FINDINGS: tuple[str, ...] = (
     "pleural_effusion",
@@ -179,6 +179,12 @@ _PRE_NEGATION_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Dictation-typo negation cue (rules_v1.1): 'clear' immediately before a finding
+# term (e.g. 'Lungs are expanded and clear airspace disease.' missing 'of').
+# Anchored at the end of pre_text so earlier clauses like 'The lungs are clear,
+# moderate cardiomegaly' do not falsely negate cardiomegaly.
+_IMMEDIATE_CLEAR_NEG_RE = re.compile(r"\bclear\s+$", re.IGNORECASE)
+
 # Post-negation cues appearing AFTER the finding inside the same clause.
 _POST_NEGATION_RE = re.compile(
     r"\b(?:"
@@ -311,9 +317,13 @@ def _classify_mention(
     masked_pre = _PSEUDO_NEGATION_RE.sub(" ", pre_text)
     masked_post = _PSEUDO_NEGATION_RE.sub(" ", post_text[:60])
 
-    # 1. Explicit negation (pre or post) wins (e.g. 'no suspicious nodules' -> absent,
-    #    'previously seen effusion has resolved' -> absent).
-    if _PRE_NEGATION_RE.search(masked_pre) or _POST_NEGATION_RE.search(masked_post):
+    # 1. Explicit negation (pre, immediate 'clear ', or post) wins
+    #    (e.g. 'no suspicious nodules' -> absent, 'previously seen effusion has resolved' -> absent).
+    if (
+        _PRE_NEGATION_RE.search(masked_pre)
+        or _IMMEDIATE_CLEAR_NEG_RE.search(masked_pre)
+        or _POST_NEGATION_RE.search(masked_post)
+    ):
         return "absent", is_past
 
     # 2. Uncertainty cues (including masked pseudo-negations like 'cannot exclude').
@@ -435,6 +445,78 @@ def extract_findings_for_study(study: dict[str, Any]) -> list[dict[str, Any]]:
         )
         all_mentions.extend(sent_mentions)
     return all_mentions
+
+
+def aggregate_study_finding_status(mentions: list[dict[str, Any]]) -> str:
+    """Aggregate multiple mention-level extractions for one (uid, finding) pair.
+
+    Rules (documented for Phase 2 / Phase 3 / Phase 7):
+    - 'not_mentioned': no mentions exist for this finding in the study.
+    - 'present': at least one non-past mention has status == 'present' (e.g.
+      'Right lung is clear' + 'Left basilar airspace disease' -> 'present').
+    - 'absent': ALL mentions have status == 'absent'.
+    - 'uncertain': no non-past 'present' mention, and ALL mentions have
+      status == 'uncertain' (including past-only mentions). Because there is no
+      contradiction with an 'absent' mention, study status remains 'uncertain'.
+    - 'conflict': mixed 'absent' and 'uncertain' mentions (neither all-absent
+      nor all-uncertain, and no non-past 'present' mention).
+    """
+    if not mentions:
+        return "not_mentioned"
+
+    has_non_past_present = any(
+        m["status"] == "present" and not m.get("is_past_mention", False)
+        for m in mentions
+    )
+    if has_non_past_present:
+        return "present"
+
+    statuses = {m["status"] for m in mentions}
+    if statuses == {"absent"}:
+        return "absent"
+    if statuses == {"uncertain"}:
+        return "uncertain"
+    return "conflict"
+
+
+def aggregate_study_findings(
+    mentions: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Aggregate all mentions for a single study into per-finding study summaries."""
+    by_finding: dict[str, list[dict[str, Any]]] = {}
+    for m in mentions:
+        by_finding.setdefault(m["finding"], []).append(m)
+
+    summary: dict[str, dict[str, Any]] = {}
+    for finding, f_mentions in by_finding.items():
+        status = aggregate_study_finding_status(f_mentions)
+        statuses_seen = sorted({m["status"] for m in f_mentions})
+        has_contradictory_absent = (
+            status == "present" and "absent" in statuses_seen
+        )
+
+        # Aggregate laterality from mentions matching the winning status (or all if conflict)
+        relevant = [m for m in f_mentions if m["status"] == status] or f_mentions
+        lats = {m["laterality"] for m in relevant if m["laterality"] != "unspecified"}
+        if "bilateral" in lats or ("left" in lats and "right" in lats):
+            laterality = "bilateral"
+        elif "left" in lats:
+            laterality = "left"
+        elif "right" in lats:
+            laterality = "right"
+        else:
+            laterality = "unspecified"
+
+        summary[finding] = {
+            "finding": finding,
+            "status": status,
+            "laterality": laterality,
+            "mention_count": len(f_mentions),
+            "statuses_seen": statuses_seen,
+            "has_contradictory_absent": has_contradictory_absent,
+            "extractor_version": f_mentions[0]["extractor_version"],
+        }
+    return summary
 
 
 def naive_keyword_extract_study(study: dict[str, Any]) -> dict[str, str]:

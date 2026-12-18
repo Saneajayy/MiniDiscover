@@ -6,7 +6,12 @@ from __future__ import annotations
 
 import pytest
 
-from src.extract import EXTRACTOR_VERSION, extract_findings_from_sentence
+from src.extract import (
+    EXTRACTOR_VERSION,
+    aggregate_study_finding_status,
+    aggregate_study_findings,
+    extract_findings_from_sentence,
+)
 
 
 def _extract_map(sentence: str) -> dict[str, tuple[str, str]]:
@@ -225,5 +230,85 @@ def test_31_character_span_offsets_and_version_recorded() -> None:
     assert len(mentions) == 1
     m = mentions[0]
     assert m["uid"] == 99
-    assert m["extractor_version"] == EXTRACTOR_VERSION
+    assert m["extractor_version"] == EXTRACTOR_VERSION == "rules_v1.1"
     assert full_text[m["span_start"] : m["span_end"]] == m["matched_term"]
+
+
+# --- 32–33: rules_v1.1 immediate 'clear ' negation cue & safety guard ---
+
+def test_32_immediate_clear_before_finding_negates() -> None:
+    res = _extract_map("Lungs are expanded and clear airspace disease.")
+    assert res["consolidation_or_pneumonia"] == ("absent", "unspecified")
+
+
+def test_33_clear_earlier_in_sentence_does_not_negate_later_finding() -> None:
+    res = _extract_map("The lungs are clear, moderate cardiomegaly.")
+    assert res["consolidation_or_pneumonia"][0] == "absent"
+    assert res["cardiomegaly"] == ("present", "unspecified")
+
+
+# --- 34–38: Study-level aggregation rule ---
+
+def test_34_aggregate_not_mentioned_and_all_absent() -> None:
+    assert aggregate_study_finding_status([]) == "not_mentioned"
+    mentions = [
+        {"finding": "pleural_effusion", "status": "absent", "is_past_mention": False},
+        {"finding": "pleural_effusion", "status": "absent", "is_past_mention": False},
+    ]
+    assert aggregate_study_finding_status(mentions) == "absent"
+
+
+def test_35_aggregate_any_non_past_present_wins() -> None:
+    # Present + absent (e.g. 'Right lung is clear' + 'Left basilar airspace disease') -> present
+    mentions = [
+        {"finding": "consolidation_or_pneumonia", "status": "absent", "is_past_mention": False},
+        {"finding": "consolidation_or_pneumonia", "status": "present", "is_past_mention": False},
+    ]
+    assert aggregate_study_finding_status(mentions) == "present"
+
+    # Present + uncertain -> present
+    mentions2 = [
+        {"finding": "pleural_effusion", "status": "uncertain", "is_past_mention": False},
+        {"finding": "pleural_effusion", "status": "present", "is_past_mention": False},
+    ]
+    assert aggregate_study_finding_status(mentions2) == "present"
+
+
+def test_36_aggregate_all_uncertain_stays_uncertain() -> None:
+    mentions = [
+        {"finding": "atelectasis", "status": "uncertain", "is_past_mention": False},
+        {"finding": "atelectasis", "status": "uncertain", "is_past_mention": True},
+    ]
+    assert aggregate_study_finding_status(mentions) == "uncertain"
+
+
+def test_37_aggregate_absent_plus_uncertain_is_conflict() -> None:
+    mentions = [
+        {"finding": "pleural_effusion", "status": "absent", "is_past_mention": False},
+        {"finding": "pleural_effusion", "status": "uncertain", "is_past_mention": False},
+    ]
+    assert aggregate_study_finding_status(mentions) == "conflict"
+
+
+def test_38_aggregate_study_findings_tracks_contradictory_absent_and_laterality() -> None:
+    mentions = [
+        {
+            "finding": "pleural_effusion",
+            "status": "absent",
+            "laterality": "right",
+            "is_past_mention": False,
+            "extractor_version": EXTRACTOR_VERSION,
+        },
+        {
+            "finding": "pleural_effusion",
+            "status": "present",
+            "laterality": "left",
+            "is_past_mention": False,
+            "extractor_version": EXTRACTOR_VERSION,
+        },
+    ]
+    agg = aggregate_study_findings(mentions)
+    assert agg["pleural_effusion"]["status"] == "present"
+    assert agg["pleural_effusion"]["laterality"] == "left"
+    assert agg["pleural_effusion"]["has_contradictory_absent"] is True
+

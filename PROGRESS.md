@@ -41,21 +41,22 @@
 - Verified all 5 unit + full-dataset offset tests pass (`clean_text[start:end] == sentence["text"]` for all 22,383 sentences).
 
 ## Phase 2 Summary
-- Implemented NegEx-style extractor (`src/extract.py`, `EXTRACTOR_VERSION="rules_v1.0"`), SQLite storage (`src/store.py`), CLI (`scripts/run_extraction.py`), and 31 unit tests (`tests/test_extract.py`).
-- Populated `data/cohort.db` with 3,851 studies and 12,928 `ai_findings` mentions (2,899 template-normal, 95 past/temporal). `approved_labels` table created separately for Phase 6.
-- Per-finding counts (mentions / unique studies):
-  - `pleural_effusion`: 210 (134) present | 2,757 (2,729) absent | 67 (51) uncertain
-  - `pneumothorax`: 34 (24) present | 2,629 (2,598) absent | 5 (4) uncertain
-  - `cardiomegaly`: 392 (274) present | 1,712 (1,701) absent | 62 (56) uncertain
-  - `consolidation_or_pneumonia`: 330 (212) present | 3,401 (2,965) absent | 179 (119) uncertain
-  - `pulmonary_nodule_or_mass`: 180 (123) present | 353 (210) absent | 87 (70) uncertain
-  - `atelectasis`: 374 (281) present | 13 (13) absent | 143 (117) uncertain
-- Documented rule choices:
-  - Clause splitting on `;` and contrast conjunctions (`but`, `however`, `except`, `although`, etc.) scopes list negation without bleeding past contrasts.
-  - Pseudo-negations (`cannot exclude`, `no change in`, etc.) masked before negation matching.
-  - Template normals (`lungs are clear` -> `consolidation_or_pneumonia=absent`; `normal heart size` / `cardiomediastinal silhouette is unremarkable` -> `cardiomegaly=absent`) flagged with `is_template_normal=True`.
-  - Past/temporal mentions (`previously seen`, `unchanged`, `prior`, `history of`) flagged with `is_past_mention=True` and marked `uncertain` unless explicitly negated/resolved (`absent`).
-- Known weakness spotted in real data: dictation typos omitting prepositions (e.g., `uid=3440`: `"Lungs are expanded and clear airspace disease."` missing `"of"`) can cause a false-positive `present` extraction.
+- Implemented NegEx-style extractor (`src/extract.py`, bumped to `EXTRACTOR_VERSION="rules_v1.1"`), SQLite storage (`src/store.py` with `studies`, `ai_findings`, `study_findings`, and separate `approved_labels`), CLIs (`scripts/run_extraction.py`, `scripts/spot_check.py`), and 38 unit tests (`tests/test_extract.py`; 43 total tests passing).
+- **`rules_v1.1` update:** Added immediate `'clear '` before a finding term as a pre-negation cue (fixes dictation typos like `"Lungs are expanded and clear airspace disease."` without falsely negating later findings after commas).
+- **Study-level aggregation rule (`aggregate_study_finding_status`):**
+  - `not_mentioned`: 0 mentions.
+  - `present`: any non-past `present` mention (tracked with `has_contradictory_absent=1` when an `absent` mention also exists in the same study).
+  - `absent`: all mentions are `absent`.
+  - `uncertain`: no non-past `present` mention, and all mentions are `uncertain` (including past-only mentions — no contradiction with `absent`).
+  - `conflict`: mixed `absent` and `uncertain` mentions (with no non-past `present` mention).
+- **Study-level counts (`rules_v1.1`) per finding:**
+  - `pleural_effusion`: 134 present | 2,721 absent | 40 uncertain | **2 conflict** (6 present+absent)
+  - `pneumothorax`: 24 present | 2,597 absent | 2 uncertain | **1 conflict** (0 present+absent)
+  - `cardiomegaly`: 274 present | 1,700 absent | 39 uncertain | **0 conflict** (1 present+absent)
+  - `consolidation_or_pneumonia`: 208 present | 2,931 absent | 68 uncertain | **11 conflict** (27 present+absent)
+  - `pulmonary_nodule_or_mass`: 123 present | 197 absent | 44 uncertain | **1 conflict** (12 present+absent)
+  - `atelectasis`: 281 present | 12 absent | 93 uncertain | **0 conflict** (1 present+absent)
+- **Rule-freeze commitment (anti-leakage):** Once Ajay begins hand-labelling the Phase 7 evaluation set, the extractor rules (`rules_v1.1` or whatever version is frozen at that point) are **strictly frozen**. Any post-labelling rule tweak must be released under a new `EXTRACTOR_VERSION` (e.g., `rules_v1.2`) and reported separately alongside the frozen baseline so evaluation numbers stay completely honest.
 
 ## Known Issues / Open Items
 - Dataset licence from Kaggle & Open-I needs to be verified by Ajay and recorded in `README.md`.

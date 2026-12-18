@@ -65,6 +65,21 @@ def init_db(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_ai_findings_finding_status
             ON ai_findings(finding, status, laterality);
 
+        CREATE TABLE IF NOT EXISTS study_findings (
+            uid INTEGER NOT NULL,
+            finding TEXT NOT NULL,
+            status TEXT NOT NULL CHECK (status IN ('present', 'absent', 'uncertain', 'conflict')),
+            laterality TEXT NOT NULL CHECK (laterality IN ('left', 'right', 'bilateral', 'unspecified')),
+            mention_count INTEGER NOT NULL,
+            has_contradictory_absent INTEGER NOT NULL DEFAULT 0,
+            extractor_version TEXT NOT NULL,
+            PRIMARY KEY (uid, finding),
+            FOREIGN KEY (uid) REFERENCES studies(uid)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_study_findings_lookup
+            ON study_findings(finding, status, laterality);
+
         CREATE TABLE IF NOT EXISTS approved_labels (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             ai_finding_id INTEGER NOT NULL,
@@ -92,11 +107,34 @@ def replace_studies_and_ai_findings(
     studies: list[dict[str, Any]],
     mentions: list[dict[str, Any]],
 ) -> None:
-    """Populate studies and ai_findings freshly (idempotent rebuild for Phase 2)."""
+    """Populate studies, ai_findings, and aggregated study_findings freshly."""
+    from src.extract import aggregate_study_findings
+
     now = datetime.now(timezone.utc).isoformat()
+    mentions_by_uid: dict[int, list[dict[str, Any]]] = {}
+    for m in mentions:
+        mentions_by_uid.setdefault(int(m["uid"]), []).append(m)
+
+    study_finding_rows: list[tuple[Any, ...]] = []
+    for uid, uid_mentions in mentions_by_uid.items():
+        agg = aggregate_study_findings(uid_mentions)
+        for finding, info in agg.items():
+            study_finding_rows.append(
+                (
+                    uid,
+                    finding,
+                    info["status"],
+                    info["laterality"],
+                    int(info["mention_count"]),
+                    1 if info["has_contradictory_absent"] else 0,
+                    info["extractor_version"],
+                )
+            )
+
     with conn:
         # Clear dependent tables in FK-safe order when rebuilding extraction from scratch.
         conn.execute("DELETE FROM approved_labels;")
+        conn.execute("DELETE FROM study_findings;")
         conn.execute("DELETE FROM ai_findings;")
         conn.execute("DELETE FROM studies;")
 
@@ -153,6 +191,33 @@ def replace_studies_and_ai_findings(
                 for m in mentions
             ],
         )
+
+        conn.executemany(
+            """
+            INSERT INTO study_findings (
+                uid, finding, status, laterality, mention_count,
+                has_contradictory_absent, extractor_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            study_finding_rows,
+        )
+
+
+def get_study_finding_counts(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Return study-level aggregated counts per finding and status."""
+    rows = conn.execute(
+        """
+        SELECT
+            finding,
+            status,
+            COUNT(*) AS study_count,
+            SUM(has_contradictory_absent) AS present_with_absent_count
+        FROM study_findings
+        GROUP BY finding, status
+        ORDER BY finding, status
+        """
+    ).fetchall()
+    return [dict(r) for r in rows]
 
 
 def get_finding_status_counts(conn: sqlite3.Connection) -> list[dict[str, Any]]:
